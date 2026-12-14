@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amirreza Gholami | امیررضا غلامی</title>
+  <style>
+    /* ---------- متغیرهای تم ---------- */
+    :root {
+      --bg: #0d0d0d;
+      --bg-card: #1a1a1a;
+      --bg-card-hover: #222;
+      --border: #2a2a2a;
+      --text: #f0f0f0;
+      --text-muted: #aaa;
+      --text-soft: #bbb;
+      --text-article: #ccc;
+      --accent: #f5b301;
+      --accent-soft: rgba(245, 179, 1, 0.1);
+      --header-bg: rgba(13, 13, 13, 0.95);
+      --shadow-accent: rgba(245, 179, 1, 0.3);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f7f7f7;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f0f0;
+      --border: #e0e0e0;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --text-soft: #444;
+      --text-article: #333;
+      --accent: #c99200;
+      --accent-soft: rgba(201, 146, 0, 0.12);
+      --header-bg: rgba(247, 247, 247, 0.95);
+      --shadow-accent: rgba(201, 146, 0, 0.25);
+    }
+
+    /* ---------- تنظیمات پایه ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      scroll-behavior: smooth;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- هدر ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- دکمه‌ها ---------- */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lang-btn, .theme-btn {
+      background: var(--accent);
+      color: #0d0d0d;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover, .theme-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px var(--shadow-accent);
+    }
+
+    /* ---------- بخش‌ها ---------- */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 20px 60px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: var(--accent);
+      border-right: 4px solid var(--accent);
+      padding-right: 12px;
+    }
+
+    html[dir="ltr"] h2 {
+      border-right: none;
+      border-left: 4px solid var(--accent);
+      padding-right: 0;
+      padding-left: 12px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .hero img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      margin-bottom: 25px;
+      box-shadow: 0 0 30px var(--shadow-accent);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, var(--accent), var(--text));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--accent);
+      color: #0d0d0d;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--shadow-accent);
+    }
+
+    /* ---------- کارت‌ها ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- بیوگرافی ---------- */
+    .about-box {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      flex-wrap: wrap;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .about-box img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+      color: var(--text-soft);
+    }
+
+    /* ---------- پیج‌ها ---------- */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 20px;
+      transition: all 0.3s;
+    }
+
+    .social-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateX(-5px);
+    }
+
+    html[dir="ltr"] .social-item:hover {
+      transform: translateX(5px);
+    }
+
+    .social-item span {
+      font-size: 1.3rem;
+    }
+
+    /* ---------- مقاله ---------- */
+    .article-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .article-box h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .article-box p {
+      color: var(--text-article);
+      line-height: 2;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .article-box h4 {
+      color: var(--accent);
+      margin: 25px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .game-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 20px;
+    }
+
+    .game-list li {
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      background: var(--bg-card-hover);
+      border-radius: 8px;
+      border-right: 3px solid var(--accent);
+      color: var(--text-article);
+      font-size: 0.95rem;
+      transition: background 0.3s;
+    }
+
+    html[dir="ltr"] .game-list li {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .game-list a {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .game-list a:hover {
+      text-decoration: underline;
+    }
+
+    .article-note {
+      margin-top: 25px;
+      padding: 12px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    /* ---------- فوتر ---------- */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    footer .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    footer .social-links a {
+      color: var(--accent);
+      transition: opacity 0.3s;
+    }
+
+    footer .social-links a:hover {
+      opacity: 0.7;
+    }
+
+    /* ---------- ریسپانسیو ---------- */
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-right {
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .about-box {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ---------- هدر ---------- -->
+  <header>
+    <nav>
+      <div class="logo" data-key="logo">Amirreza Gholami</div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about" data-key="nav_about">About</a></li>
+          <li><a href="#programming" data-key="nav_programming">Programming</a></li>
+          <li><a href="#acting" data-key="nav_acting">Acting</a></li>
+          <li><a href="#football" data-key="nav_football">Football</a></li>
+          <li><a href="#games" data-key="nav_games">Games</a></li>
+          <li><a href="#pages" data-key="nav_pages">Pages</a></li>
+          <li><a href="#article" data-key="nav_article">Article</a></li>
+        </ul>
+        <div class="btn-group">
+          <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+          <button class="lang-btn" id="langBtn" onclick="toggleLang()">فارسی</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ---------- Hero ---------- -->
+  <section class="hero">
+    <img src="profile.jpg" alt="Amirreza Gholami">
+    <h1 data-key="hero_name">Amirreza Gholami</h1>
+    <p data-key="hero_tagline">Programmer | Actor | Footballer | Game Developer</p>
+    <a href="#about" class="btn" data-key="hero_btn">Learn More</a>
+  </section>
+
+  <!-- ---------- بیوگرافی ---------- -->
+  <section id="about">
+    <h2 data-key="about_title">Biography</h2>
+    <div class="about-box">
+      <img src="profile.jpg" alt="Amirreza Gholami">
+      <div class="about-text">
+        <p data-key="about_p1">
+          Hi! I'm Amirreza Gholami, passionate about technology, art, and sports.
+          I work in programming and mobile game development, and I have designed
+          and published several games such as "Galaxy Breaker", "Football Garden",
+          "Neon Snake" and more.
+        </p>
+        <br>
+        <p data-key="about_p2">
+          Besides technology, I'm also interested in acting and football and I'm
+          pursuing these paths. I'm active on various social networks and share
+          content related to my activities with my audience.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- برنامه‌نویسی ---------- -->
+  <section id="programming">
+    <h2 data-key="prog_title">Programming</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 data-key="prog_c1_t">Mobile Game Development</h3>
+        <p data-key="prog_c1_p">Designing and developing Android games with focus on engaging gameplay and smooth graphics.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="prog_c2_t">Web Development</h3>
+        <p data-key="prog_c2_p">Building websites and personal pages with HTML, CSS and JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="prog_c3_t">Personal Projects</h3>
+        <p data-key="prog_c3_p">Working on innovative ideas in technology and digital entertainment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- بازیگری ---------- -->
+  <section id="acting">
+    <h2 data-key="act_title">Acting</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 data-key="act_c1_t">Love for Acting</h3>
+        <p data-key="act_c1_p">Acting is a way for me to express emotions and tell stories.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="act_c2_t">Artistic Projects</h3>
+        <p data-key="act_c2_p">Trying to participate in theatrical and visual projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- فوتبال ---------- -->
+  <section id="football">
+    <h2 data-key="foot_title">Football</h2>
+    <div class="card">
+      <p data-key="foot_p">
+        Football is an important part of my life; a sport that taught me discipline,
+        teamwork and perseverance. Here you can follow my football activities and
+        achievements.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- بازی‌ها ---------- -->
+  <section id="games">
+    <h2 data-key="games_title">Games</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 data-key="g1_t">🌌 Galaxy Breaker</h3>
+        <p data-key="g1_p">An exciting space game with challenging gameplay and neon graphics.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="g2_t">⚽ Football Garden</h3>
+        <p data-key="g2_p">A football game with a unique and exciting atmosphere for football lovers.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="g3_t">🐍 Neon Snake</h3>
+        <p data-key="g3_p">A modern neon version of the classic snake game with smooth controls and attractive look.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="g4_t">🐦 Flappy Bird (Golden Playful Bird)</h3>
+        <p data-key="g4_p">A skill-based and fun game with a playful bird that must pass obstacles.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="g5_t">🧩 Wooden Sliding Puzzle</h3>
+        <p data-key="g5_p">Classic sliding puzzle game with wooden design and great tactile feel.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="g6_t">🧠 Mind Tester</h3>
+        <p data-key="g6_p">Mental challenges game to boost memory, focus and thinking speed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- پیج‌ها ---------- -->
+  <section id="pages">
+    <h2 data-key="pages_title">Social Media Pages</h2>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank" class="social-item">
+        <span>📸</span> <span data-key="s_insta">Instagram</span>
+      </a>
+      <a href="https://t.me/Amirrezagholami_ir" target="_blank" class="social-item">
+        <span>✈️</span> <span data-key="s_telegram">Telegram</span>
+      </a>
+      <a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank" class="social-item">
+        <span>▶️</span> <span data-key="s_youtube">YouTube</span>
+      </a>
+      <a href="https://virasty.com/Amirrezagholami_ir/showcase" target="_blank" class="social-item">
+        <span>🌐</span> <span data-key="s_virasty">Virasty</span>
+      </a>
+      <a href="https://www.aparat.com/amirrezagholami.ir" target="_blank" class="social-item">
+        <span>🎬</span> <span data-key="s_aparat">Aparat</span>
+      </a>
+      <a href="https://www.facebook.com/amirrezagholamiofficialpage/" target="_blank" class="social-item">
+        <span>📘</span> <span data-key="s_facebook">Facebook</span>
+      </a>
+      <a href="https://rubika.ir/page/Amirrezagholami_ir" target="_blank" class="social-item">
+        <span>📱</span> <span data-key="s_rubika">Rubika</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------- مقاله ---------- -->
+  <section id="article">
+    <h2 data-key="article_title">Article</h2>
+    <div class="article-box">
+      <h3 data-key="art_h3">Biography of Amirreza Gholami; From Mobile Game Development to Football and Art</h3>
+
+      <p data-key="art_p1">
+        Amirreza Gholami (born March 12, 2008 in Mashhad) is an Iranian actor,
+        footballer, programmer and mobile game developer. He is currently a
+        university student and works in the field of artificial intelligence and
+        Android game development. So far, 6 mobile games of his have been
+        published in major Iranian markets (Cafe Bazaar and Myket).
+      </p>
+
+      <h4 data-key="art_h4_1">Biography and Education</h4>
+      <p data-key="art_p2">
+        Amirreza Gholami, son of Hassan, was born on March 12, 2008 in Mashhad
+        (Khorasan Razavi province). Alongside his university studies, he is
+        interested in programming, artificial intelligence, football and acting,
+        and is actively involved in these fields.
+      </p>
+
+      <h4 data-key="art_h4_2">Game Development and Programming Career</h4>
+      <p data-key="art_p3">
+        With a passion for technology and programming, Gholami has applied his
+        knowledge to mobile game development. His games are mostly offline and
+        suitable for children aged 3 and up. So far, 6 games of his have been
+        published in major Iranian markets (Cafe Bazaar and Myket):
+      </p>
+
+      <ul class="game-list">
+        <li>
+          <strong data-key="art_li1_t">Golestan (Football Scoring Game):</strong>
+          <span data-key="art_li1_p">Football and sports game</span> —
+          <a href="https://myket.ir/app/com.htmltoapk.golestan" target="_blank">Myket</a> |
+          <a href="https://cafebazaar.ir/app/com.htmltoapk.golestan" target="_blank">Cafe Bazaar</a>
+        </li>
+        <li>
+          <strong data-key="art_li2_t">Galaxy Breaker (Space Ball & Brick):</strong>
+          <span data-key="art_li2_p">Space-themed ball and brick game</span> —
+          <a href="https://myket.ir/app/com.htmltoapk.kakeshan" target="_blank">Myket</a> |
+          <a href="https://cafebazaar.ir/app/com.htmltoapk.kakeshan" target="_blank">Cafe Bazaar</a>
+        </li>
+        <li>
+          <strong data-key="art_li3_t">Mind Tester (Memory & Speed Challenge):</strong>
+          <span data-key="art_li3_p">Mental and memory challenge game</span> —
+          <a href="https://myket.ir/app/com.htmltoapk.zehnazma" target="_blank">Myket</a> |
+          <a href="https://cafebazaar.ir/app/com.htmltoapk.zehnazma" target="_blank">Cafe Bazaar</a>
+        </li>
+        <li>
+          <strong data-key="art_li4_t">Wooden Puzzle (Sliding Puzzle):</strong>
+          <span data-key="art_li4_p">Puzzle and brain game</span> —
+          <a href="https://myket.ir/app/com.htmltoapk.neon" target="_blank">Myket</a> |
+          <a href="https://cafebazaar.ir/app/com.htmltoapk.neon" target="_blank">Cafe Bazaar</a>
+        </li>
+        <li>
+          <strong data-key="art_li5_t">Neon Snake:</strong>
+          <span data-key="art_li5_p">A modern recreation of the classic snake game</span> —
+          <a href="https://cafebazaar.ir/app/com.htmltoapk.marneon" target="_blank">Cafe Bazaar</a>
+        </li>
+        <li>
+          <strong data-key="art_li6_t">Flappy Bird (Golden Playful Bird):</strong>
+          <span data-key="art_li6_p">Skill-based and fun game with a playful bird that must pass obstacles.</span>
+        </li>
+      </ul>
+
+      <h4 data-key="art_h4_3">Sports and Art</h4>
+      <p data-key="art_p4">
+        Football and art are an important part of Amirreza's life. As a footballer
+        and someone seriously interested in fitness, he follows his workouts and
+        techniques and shares educational and motivational videos in this field.
+        He is also active in art and acting and showcases his talent in producing
+        video and artistic content.
+      </p>
+
+      <h4 data-key="art_h4_4">Social Media Presence</h4>
+      <p data-key="art_p5">
+        Amirreza Gholami is active on domestic and international platforms to
+        connect with his audience and share his sports, artistic and programming
+        achievements. He shares his works, games and activities through the
+        following pages:
+      </p>
+      <ul class="game-list">
+        <li><a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank" data-key="art_s_insta">Instagram (Official Account)</a></li>
+        <li><a href="https://t.me/Amirrezagholami_ir" target="_blank" data-key="art_s_telegram">Telegram</a></li>
+        <li><a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank" data-key="art_s_youtube">YouTube</a></li>
+        <li><a href="https://virasty.com/Amirrezagholami_ir/showcase" target="_blank" data-key="art_s_virasty">Virasty</a></li>
+        <li><a href="https://www.aparat.com/amirrezagholami.ir" target="_blank" data-key="art_s_aparat">Aparat</a></li>
+        <li><a href="https://www.facebook.com/amirrezagholamiofficialpage/" target="_blank" data-key="art_s_facebook">Facebook</a></li>
+        <li><a href="https://rubika.ir/page/Amirrezagholami_ir" target="_blank" data-key="art_s_rubika">Rubika</a></li>
+      </ul>
+
+      <h4 data-key="art_h4_5">Sources</h4>
+      <ul class="game-list">
+        <li data-key="art_src1">Date conversion tool, converting 12 March 2008.</li>
+        <li data-key="art_src2">Official page of "Golestan" game on Cafe Bazaar (containing official Instagram link of the developer).</li>
+        <li data-key="art_src3">Myket and Cafe Bazaar links for the games mentioned in the text.</li>
+      </ul>
+
+      <p class="article-note" data-key="art_note">
+        ✨ This article was written by Amirreza Gholami himself.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- فوتر ---------- -->
+  <footer>
+    <div class="social-links">
+      <a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank" data-key="f_insta">Instagram</a>
+      <a href="https://t.me/Amirrezagholami_ir" target="_blank" data-key="f_telegram">Telegram</a>
+      <a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank" data-key="f_youtube">YouTube</a>
+      <a href="https://www.aparat.com/amirrezagholami.ir" target="_blank" data-key="f_aparat">Aparat</a>
+    </div>
+    <p data-key="f_copy">© 2025 Amirreza Gholami — All rights reserved.</p>
+  </footer>
+
+  <script>
+    /* ---------- دیکشنری ترجمه ---------- */
+    const translations = {
+      en: {
+        logo: "Amirreza Gholami",
+        nav_about: "About",
+        nav_programming: "Programming",
+        nav_acting: "Acting",
+        nav_football: "Football",
+        nav_games: "Games",
+        nav_pages: "Pages",
+        nav_article: "Article",
+
+        hero_name: "Amirreza Gholami",
+        hero_tagline: "Programmer | Actor | Footballer | Game Developer",
+        hero_btn: "Learn More",
+
+        about_title: "Biography",
+        about_p1: "Hi! I'm Amirreza Gholami, passionate about technology, art, and sports. I work in programming and mobile game development, and I have designed and published several games such as \"Galaxy Breaker\", \"Football Garden\", \"Neon Snake\" and more.",
+        about_p2: "Besides technology, I'm also interested in acting and football and I'm pursuing these paths. I'm active on various social networks and share content related to my activities with my audience.",
+
+        prog_title: "Programming",
+        prog_c1_t: "Mobile Game Development",
+        prog_c1_p: "Designing and developing Android games with focus on engaging gameplay and smooth graphics.",
+        prog_c2_t: "Web Development",
+        prog_c2_p: "Building websites and personal pages with HTML, CSS and JavaScript.",
+        prog_c3_t: "Personal Projects",
+        prog_c3_p: "Working on innovative ideas in technology and digital entertainment.",
+
+        act_title: "Acting",
+        act_c1_t: "Love for Acting",
+        act_c1_p: "Acting is a way for me to express emotions and tell stories.",
+        act_c2_t: "Artistic Projects",
+        act_c2_p: "Trying to participate in theatrical and visual projects.",
+
+        foot_title: "Football",
+        foot_p: "Football is an important part of my life; a sport that taught me discipline, teamwork and perseverance. Here you can follow my football activities and achievements.",
+
+        games_title: "Games",
+        g1_t: "🌌 Galaxy Breaker",
+        g1_p: "An exciting space game with challenging gameplay and neon graphics.",
+        g2_t: "⚽ Football Garden",
+        g2_p: "A football game with a unique and exciting atmosphere for football lovers.",
+        g3_t: "🐍 Neon Snake",
+        g3_p: "A modern neon version of the classic snake game with smooth controls and attractive look.",
+        g4_t: "🐦 Flappy Bird (Golden Playful Bird)",
+        g4_p: "A skill-based and fun game with a playful bird that must pass obstacles.",
+        g5_t: "🧩 Wooden Sliding Puzzle",
+        g5_p: "Classic sliding puzzle game with wooden design and great tactile feel.",
+        g6_t: "🧠 Mind Tester",
+        g6_p: "Mental challenges game to boost memory, focus and thinking speed.",
+
+        pages_title: "Social Media Pages",
+        s_insta: "Instagram",
+        s_telegram: "Telegram",
+        s_youtube: "YouTube",
+        s_virasty: "Virasty",
+        s_aparat: "Aparat",
+        s_facebook: "Facebook",
+        s_rubika: "Rubika",
+
+        article_title: "Article",
+        art_h3: "Biography of Amirreza Gholami; From Mobile Game Development to Football and Art",
+        art_p1: "Amirreza Gholami (born March 12, 2008 in Mashhad) is an Iranian actor, footballer, programmer and mobile game developer. He is currently a university student and works in the field of artificial intelligence and Android game development. So far, 6 mobile games of his have been published in major Iranian markets (Cafe Bazaar and Myket).",
+        art_h4_1: "Biography and Education",
+        art_p2: "Amirreza Gholami, son of Hassan, was born on March 12, 2008 in Mashhad (Khorasan Razavi province). Alongside his university studies, he is interested in programming, artificial intelligence, football and acting, and is actively involved in these fields.",
+        art_h4_2: "Game Development and Programming Career",
+        art_p3: "With a passion for technology and programming, Gholami has applied his knowledge to mobile game development. His games are mostly offline and suitable for children aged 3 and up. So far, 6 games of his have been published in major Iranian markets (Cafe Bazaar and Myket):",
+        art_li1_t: "Golestan (Football Scoring Game):",
+        art_li1_p: "Football and sports game",
+        art_li2_t: "Galaxy Breaker (Space Ball & Brick):",
+        art_li2_p: "Space-themed ball and brick game",
+        art_li3_t: "Mind Tester (Memory & Speed Challenge):",
+        art_li3_p: "Mental and memory challenge game",
+        art_li4_t: "Wooden Puzzle (Sliding Puzzle):",
+        art_li4_p: "Puzzle and brain game",
+        art_li5_t: "Neon Snake:",
+        art_li5_p: "A modern recreation of the classic snake game",
+        art_li6_t: "Flappy Bird (Golden Playful Bird):",
+        art_li6_p: "Skill-based and fun game with a playful bird that must pass obstacles.",
+        art_h4_3: "Sports and Art",
+        art_p4: "Football and art are an important part of Amirreza's life. As a footballer and someone seriously interested in fitness, he follows his workouts and techniques and shares educational and motivational videos in this field. He is also active in art and acting and showcases his talent in producing video and artistic content.",
+        art_h4_4: "Social Media Presence",
+        art_p5: "Amirreza Gholami is active on domestic and international platforms to connect with his audience and share his sports, artistic and programming achievements. He shares his works, games and activities through the following pages:",
+        art_s_insta: "Instagram (Official Account)",
+        art_s_telegram: "Telegram",
+        art_s_youtube: "YouTube",
+        art_s_virasty: "Virasty",
+        art_s_aparat: "Aparat",
+        art_s_facebook: "Facebook",
+        art_s_rubika: "Rubika",
+        art_h4_5: "Sources",
+        art_src1: "Date conversion tool, converting 12 March 2008.",
+        art_src2: "Official page of \"Golestan\" game on Cafe Bazaar (containing official Instagram link of the developer).",
+        art_src3: "Myket and Cafe Bazaar links for the games mentioned in the text.",
+        art_note: "✨ This article was written by Amirreza Gholami himself.",
+
+        f_insta: "Instagram",
+        f_telegram: "Telegram",
+        f_youtube: "YouTube",
+        f_aparat: "Aparat",
+        f_copy: "© 2025 Amirreza Gholami — All rights reserved."
+      },
+
+      fa: {
+        logo: "امیررضا غلامی",
+        nav_about: "بیوگرافی",
+        nav_programming: "برنامه‌نویسی",
+        nav_acting: "بازیگری",
+        nav_football: "فوتبال",
+        nav_games: "بازی‌ها",
+        nav_pages: "پیج‌ها",
+        nav_article: "مقاله",
+
+        hero_name: "امیررضا غلامی",
+        hero_tagline: "برنامه‌نویس | بازیگر | فوتبالیست | سازنده بازی",
+        hero_btn: "بیشتر بدانید",
+
+        about_title: "بیوگرافی",
+        about_p1: "سلام! من امیررضا غلامی هستم؛ فردی علاقه‌مند به دنیای فناوری، هنر و ورزش. در حوزه برنامه‌نویسی و ساخت بازی‌های موبایلی فعالیت می‌کنم و تاکنون بازی‌های مختلفی مثل «کهکشان‌شکن»، «گلستان فوتبالی»، «مار نئون» و چند عنوان دیگر را طراحی و منتشر کرده‌ام.",
+        about_p2: "علاوه بر فناوری، به بازیگری و فوتبال هم علاقه دارم و در این مسیرها تلاش می‌کنم. در شبکه‌های اجتماعی مختلفی فعال هستم و محتوای مرتبط با فعالیت‌هایم را با مخاطبان به اشتراک می‌گذارم.",
+
+        prog_title: "برنامه‌نویسی",
+        prog_c1_t: "ساخت بازی‌های موبایلی",
+        prog_c1_p: "طراحی و توسعه بازی‌های اندرویدی با تمرکز بر گیم‌پلی جذاب و گرافیک روان.",
+        prog_c2_t: "توسعه وب",
+        prog_c2_p: "ساخت وب‌سایت و صفحات شخصی با HTML، CSS و JavaScript.",
+        prog_c3_t: "پروژه‌های شخصی",
+        prog_c3_p: "کار روی ایده‌های نوآورانه در حوزه فناوری و سرگرمی دیجیتال.",
+
+        act_title: "بازیگری",
+        act_c1_t: "علاقه به هنر بازیگری",
+        act_c1_p: "بازیگری برای من راهی برای بیان احساسات و روایت داستان‌هاست.",
+        act_c2_t: "پروژه‌های هنری",
+        act_c2_p: "در حال تلاش برای حضور در پروژه‌های نمایشی و تصویری.",
+
+        foot_title: "فوتبال",
+        foot_p: "فوتبال بخش مهمی از زندگی منه؛ ورزشی که بهم نظم، کار تیمی و پشتکار رو یاد داده. اینجا می‌تونید فعالیت‌ها و دستاوردهای فوتبالی من رو دنبال کنید.",
+
+        games_title: "بازی‌ها",
+        g1_t: "🌌 کهکشان‌شکن",
+        g1_p: "یک بازی فضایی هیجان‌انگیز با گیم‌پلی چالش‌برانگیز و گرافیک نئونی.",
+        g2_t: "⚽ گلستان فوتبالی",
+        g2_p: "بازی فوتبالی با فضایی متفاوت و هیجان‌انگیز برای عاشقان فوتبال.",
+        g3_t: "🐍 مار نئون",
+        g3_p: "نسخه‌ای مدرن و نئونی از بازی کلاسیک مار با کنترل روان و ظاهر جذاب.",
+        g4_t: "🐦 پرنده پرنده (پرنده طلایی بازیگوش)",
+        g4_p: "بازی مهارتی و سرگرم‌کننده با پرنده‌ای بازیگوش که باید از موانع عبور کنه.",
+        g5_t: "🧩 پازل کشویی چوبی",
+        g5_p: "بازی فکری کلاسیک پازل کشویی با طراحی چوبی و حس خوب دست‌کاری.",
+        g6_t: "🧠 ذهن‌آزما",
+        g6_p: "بازی چالش‌های ذهنی برای تقویت حافظه، تمرکز و سرعت تفکر.",
+
+        pages_title: "پیج‌ها و شبکه‌های اجتماعی",
+        s_insta: "اینستاگرام",
+        s_telegram: "تلگرام",
+        s_youtube: "یوتیوب",
+        s_virasty: "ویراستی",
+        s_aparat: "آپارات",
+        s_facebook: "فیسبوک",
+        s_rubika: "روبیکا",
+
+        article_title: "مقاله",
+        art_h3: "بیوگرافی امیررضا غلامی؛ از بازی‌سازی موبایل تا فوتبال و هنر",
+        art_p1: "امیررضا غلامی (متولد ۲۲ اسفند ۱۳۸۶ / ۱۲ مارس ۲۰۰۸ در مشهد) بازیگر، فوتبالیست، برنامه‌نویس و توسعه‌دهنده بازی‌های موبایلی ایرانی است. او در حال حاضر دانشجو بوده و در حوزه هوش مصنوعی و ساخت بازی‌های اندرویدی فعالیت می‌کند. تاکنون ۶ بازی موبایلی از او در مارکت‌های معتبر ایرانی (کافه‌بازار و مایکت) منتشر شده است.",
+        art_h4_1: "زندگی‌نامه و تحصیلات",
+        art_p2: "امیررضا غلامی، فرزند حسن، متولد ۲۲ اسفند ۱۳۸۶ در شهر مشهد (استان خراسان رضوی) است. او در کنار تحصیل در مقطع دانشگاه، به برنامه‌نویسی، هوش مصنوعی، ورزش فوتبال و هنر بازیگری علاقه‌مند است و در این حوزه‌ها به‌طور فعال فعالیت می‌کند.",
+        art_h4_2: "حرفه بازی‌سازی و برنامه‌نویسی",
+        art_p3: "غلامی با علاقه به فناوری و برنامه‌نویسی، دانش خود را در زمینه ساخت بازی‌های موبایلی به کار گرفته است. بازی‌های او عمدتاً بدون نیاز به اینترنت و مناسب برای کودکان ۳ سال به بالا طراحی شده‌اند. تاکنون ۶ بازی از او در مارکت‌های معتبر ایرانی (کافه‌بازار و مایکت) منتشر شده است که عبارت‌اند از:",
+        art_li1_t: "گلستان (بازی گل‌زنی فوتبال):",
+        art_li1_p: "بازی ورزشی و فوتبالی",
+        art_li2_t: "کهکشان‌شکن (بازی توپ و آجر فضایی):",
+        art_li2_p: "بازی توپ و آجر با تم فضایی",
+        art_li3_t: "ذهن‌آزما (چالش حافظه و سرعت):",
+        art_li3_p: "بازی فکری و چالش حافظه",
+        art_li4_t: "پازل چوبی (بازی فکری کشویی):",
+        art_li4_p: "بازی فکری و پازل",
+        art_li5_t: "مار نئون:",
+        art_li5_p: "بازآفرینی کلاسیک بازی مار با گرافیک مدرن",
+        art_li6_t: "پرنده پرنده (پرنده طلایی بازیگوش):",
+        art_li6_p: "بازی مهارتی و سرگرم‌کننده با پرنده‌ای بازیگوش که باید از موانع عبور کند.",
+        art_h4_3: "ورزش و هنر",
+        art_p4: "فوتبال و هنر بخش مهمی از زندگی امیررضا را تشکیل می‌دهند. او به عنوان یک فوتبالیست و علاقه‌مند جدی به تناسب اندام، تمرینات و تکنیک‌های ورزشی خود را دنبال می‌کند و ویدیوهای آموزشی و انگیزشی در این زمینه به اشتراک می‌گذارد. همچنین او در عرصه هنر و بازیگری نیز حضور فعال دارد و استعداد خود را در تولید محتوای ویدیویی و هنری به نمایش می‌گذارد.",
+        art_h4_4: "حضور در شبکه‌های اجتماعی",
+        art_p5: "امیررضا غلامی برای ارتباط با مخاطبان و به اشتراک گذاشتن دستاوردهای ورزشی، هنری و برنامه‌نویسی خود، در پلتفرم‌های داخلی و بین‌المللی حضور فعالی دارد. او آثار، بازی‌ها و فعالیت‌های خود را از طریق صفحات زیر با دنبال‌کنندگانش به اشتراک می‌گذارد:",
+        art_s_insta: "اینستاگرام (حساب رسمی)",
+        art_s_telegram: "تلگرام",
+        art_s_youtube: "یوتیوب",
+        art_s_virasty: "ویراستی",
+        art_s_aparat: "آپارات",
+        art_s_facebook: "فیسبوک",
+        art_s_rubika: "روبیکا",
+        art_h4_5: "منابع",
+        art_src1: "ابزار تبدیل تاریخ، تبدیل ۲۲ اسفند ۱۳۸۶ به ۱۲ مارس ۲۰۰۸.",
+        art_src2: "صفحه رسمی بازی «گلستان» در کافه‌بازار (حاوی لینک اینستاگرام رسمی سازنده).",
+        art_src3: "لینک‌های مارکت مایکت و کافه‌بازار برای بازی‌های ذکرشده در متن.",
+        art_note: "✨ این مقاله توسط خود امیررضا غلامی نوشته شده است.",
+
+        f_insta: "اینستاگرام",
+        f_telegram: "تلگرام",
+        f_youtube: "یوتیوب",
+        f_aparat: "آپارات",
+        f_copy: "© ۲۰۲۵ امیررضا غلامی — تمامی حقوق محفوظ است."
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLang(lang) {
+      const dict = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === "fa") ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const btn = document.getElementById("langBtn");
+      btn.textContent = (lang === "fa") ? "English" : "فارسی";
+
+      currentLang = lang;
+    }
+
+    function toggleLang() {
+      const newLang = (currentLang === "en") ? "fa" : "en";
+      applyLang(newLang);
+    }
+
+    /* ---------- تم تاریک/روشن ---------- */
+    let currentTheme = "dark";
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = (theme === "dark") ? "☀️ Light" : "🌙 Dark";
+      currentTheme = theme;
+    }
+
+    function toggleTheme() {
+      const newTheme = (currentTheme === "dark") ? "light" : "dark";
+      applyTheme(newTheme);
+    }
+
+    /* ---------- اجرای اولیه ---------- */
+    applyLang("en");
+    applyTheme("dark");
+  </script>
+
+</body>
+  </html>
