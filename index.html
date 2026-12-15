@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark" data-color="gold">
+<html lang="fa" dir="rtl" data-theme="dark" data-color="gold">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#f5b301">
-<meta name="description" content="Official website of Amirreza Gholami — Programmer, Actor, Footballer, Game Developer">
+<meta name="description" content="وب‌سایت رسمی امیررضا غلامی — برنامه‌نویس، بازیگر، فوتبالیست، سازنده بازی">
 <meta name="author" content="Amirreza Gholami">
-<meta property="og:title" content="Amirreza Gholami | Official">
-<meta property="og:description" content="Programmer | Actor | Footballer | Game Developer">
-<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.json">
-<title>Amirreza Gholami | امیررضا غلامی — v5.0</title>
+<title>امیررضا غلامی | Amirreza Gholami — v8.1</title>
 <style>
 /* ============ متغیرها ============ */
 :root{
-  --bg:#030308; --bg2:#090912; --card:rgba(255,255,255,.04);
+  --bg:#020207; --bg2:#08080f; --card:rgba(255,255,255,.04);
   --card-hover:rgba(255,255,255,.08); --border:rgba(255,255,255,.09);
   --text:#f2f2f7; --muted:#9a9aac; --accent:#f5b301; --accent2:#ff6b35;
   --glow:rgba(245,179,1,.35); --shadow:0 25px 70px rgba(0,0,0,.6);
@@ -31,6 +28,8 @@ html[data-color="blue"]{ --accent:#3b82f6; --accent2:#06b6d4; --glow:rgba(59,130
 html[data-color="green"]{ --accent:#10b981; --accent2:#84cc16; --glow:rgba(16,185,129,.35);}
 html[data-color="purple"]{ --accent:#a855f7; --accent2:#ec4899; --glow:rgba(168,85,247,.35);}
 html[data-color="red"]{ --accent:#ef4444; --accent2:#f97316; --glow:rgba(239,68,68,.35);}
+html[data-color="cyan"]{ --accent:#06b6d4; --accent2:#3b82f6; --glow:rgba(6,182,212,.35);}
+html[data-color="pink"]{ --accent:#ec4899; --accent2:#f43f5e; --glow:rgba(236,72,153,.35);}
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:var(--font)}
 html{scroll-behavior:smooth}
@@ -38,6 +37,18 @@ body{background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden;tr
 a{text-decoration:none;color:inherit}
 ::selection{background:var(--accent);color:#000}
 button{font-family:var(--font)}
+img{max-width:100%}
+
+/* ============ پرچم ایران ============ */
+.flag{display:inline-block;width:28px;height:20px;border-radius:4px;overflow:hidden;vertical-align:middle;box-shadow:0 2px 6px rgba(0,0,0,.3);border:1px solid var(--border)}
+.flag svg{width:100%;height:100%;display:block}
+
+/* ============ تیک آبی رسمی ============ */
+.verified{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#1da1f2,#0d8bd9);vertical-align:middle;margin-right:6px;box-shadow:0 2px 10px rgba(29,161,242,.5);animation:verifiedPulse 2s infinite}
+@keyframes verifiedPulse{0%,100%{box-shadow:0 2px 10px rgba(29,161,242,.5)}50%{box-shadow:0 2px 20px rgba(29,161,242,.8)}}
+.verified svg{width:14px;height:14px;fill:#fff}
+.verified.small{width:16px;height:16px}
+.verified.small svg{width:10px;height:10px}
 
 /* ============ لودر ============ */
 #loader{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;transition:opacity .7s,visibility .7s}
@@ -50,13 +61,13 @@ button{font-family:var(--font)}
 /* ============ نوار پیشرفت ============ */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:2000;transition:width .1s;box-shadow:0 0 12px var(--glow)}
 
-/* ============ پس‌زمینه زنده ============ */
+/* ============ پس‌زمینه ============ */
 #particles{position:fixed;inset:0;z-index:-2;opacity:.6}
 .live-bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 20% 20%,var(--glow),transparent 40%),radial-gradient(circle at 80% 80%,var(--glow),transparent 40%);animation:bgMove 15s ease-in-out infinite;pointer-events:none}
-@keyframes bgMove{
-  0%,100%{transform:scale(1) rotate(0deg)}
-  50%{transform:scale(1.1) rotate(5deg)}
-}
+@keyframes bgMove{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.1) rotate(5deg)}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;background:var(--accent);border-radius:50%;box-shadow:0 0 6px var(--accent);animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(0.8)}50%{opacity:1;transform:scale(1.3)}}
 
 /* ============ افکت موس ============ */
 #cursor-glow{position:fixed;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity .4s;opacity:0;mix-blend-mode:screen}
@@ -64,13 +75,14 @@ html[data-theme="light"] #cursor-glow{mix-blend-mode:multiply}
 
 /* ============ هدر ============ */
 header{position:fixed;top:0;width:100%;z-index:1000;transition:all .4s;padding:18px 0}
-header.scrolled{background:rgba(3,3,8,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 0}
+header.scrolled{background:rgba(2,2,7,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 0}
 html[data-theme="light"] header.scrolled{background:rgba(255,255,255,.85)}
 nav{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
 .logo{font-size:1.35rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;cursor:pointer;transition:transform .3s}
 .logo:hover{transform:scale(1.06) rotate(-1deg)}
-.nav-links{display:flex;gap:20px;list-style:none}
-.nav-links a{font-size:.88rem;color:var(--muted);position:relative;transition:color .3s}
+.nav-links{display:flex;gap:16px;list-style:none}
+.nav-links a{font-size:.82rem;color:var(--muted);position:relative;transition:color .3s}
 .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
 .nav-links a:hover,.nav-links a.active{color:var(--text)}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
@@ -78,6 +90,13 @@ nav{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;justify-content:s
 .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;position:relative}
 .icon-btn:hover{background:var(--accent);color:#000;transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
 #menu-btn{display:none}
+
+/* ============ نوار ایران (ساعت و تقویم) ============ */
+.iran-bar{position:fixed;top:70px;left:24px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted);z-index:900;box-shadow:var(--shadow);transition:all .3s}
+.iran-bar:hover{border-color:var(--accent)}
+.iran-bar .time{font-weight:700;color:var(--accent);direction:ltr;font-size:.95rem}
+.iran-bar .date{font-size:.7rem;line-height:1.4}
+.iran-bar .flag{width:22px;height:16px;flex-shrink:0}
 
 /* ============ جستجو ============ */
 .search-box{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:2500;display:flex;align-items:flex-start;justify-content:center;padding-top:120px;opacity:0;visibility:hidden;transition:all .4s;backdrop-filter:blur(10px)}
@@ -93,17 +112,16 @@ nav{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;justify-content:s
 .search-result p{color:var(--muted);font-size:.85rem}
 
 /* ============ پنل تنظیمات ============ */
-.settings-panel{position:fixed;top:80px;right:24px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:16px;z-index:1500;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s;min-width:220px}
+.settings-panel{position:fixed;top:80px;left:24px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:16px;z-index:1500;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s;min-width:280px;max-height:80vh;overflow-y:auto}
 .settings-panel.show{opacity:1;visibility:visible;transform:translateY(0)}
-html[dir="rtl"] .settings-panel{right:auto;left:24px}
 .settings-panel h4{font-size:.85rem;color:var(--muted);margin:10px 0 10px;font-weight:600}
-.color-row{display:flex;gap:8px;margin-bottom:10px}
+.color-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .color-dot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid var(--border);transition:transform .2s}
 .color-dot:hover{transform:scale(1.2)}
 .color-dot.active{border-color:var(--text);transform:scale(1.15)}
 
 /* ============ منوی موبایل ============ */
-.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:1500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:1500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
 .mobile-menu.open{transform:translateX(0)}
 .mobile-menu a{font-size:1.3rem;font-weight:700;color:var(--muted);transition:color .3s}
 .mobile-menu a:hover{color:var(--accent)}
@@ -117,13 +135,13 @@ h2{font-size:2.3rem;font-weight:900;margin-bottom:40px;position:relative;display
 h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;box-shadow:0 0 12px var(--glow)}
 
 /* ============ Hero ============ */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:80px}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:80px;position:relative}
 .hero-img-wrap{position:relative;margin-bottom:30px;transition:transform .3s ease-out}
 .hero-img-wrap::before{content:'';position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));animation:rotate 4s linear infinite;filter:blur(12px);opacity:.75}
 @keyframes rotate{to{transform:rotate(360deg)}}
 .hero img{position:relative;width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:var(--shadow);transition:transform .5s;cursor:pointer}
 .hero img:hover{transform:scale(1.08) rotate(3deg)}
-.hero h1{font-size:clamp(2.2rem,6.5vw,4rem);font-weight:900;margin-bottom:12px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient 5s ease infinite}
+.hero h1{font-size:clamp(2.2rem,6.5vw,4rem);font-weight:900;margin-bottom:12px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient 5s ease infinite;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 @keyframes gradient{0%,100%{background-position:0%}50%{background-position:100%}}
 .hero .tagline{font-size:1.2rem;color:var(--muted);letter-spacing:1px;margin-bottom:14px;min-height:1.8em}
 .hero .tagline .cursor{display:inline-block;width:2px;height:1.2em;background:var(--accent);animation:blink .8s infinite;vertical-align:middle;margin-left:2px}
@@ -138,7 +156,7 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,12px)}}
 
 /* ============ Breadcrumb ============ */
-.breadcrumb{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);padding:6px 16px;border-radius:20px;font-size:.8rem;color:var(--muted);z-index:900;display:none}
+.breadcrumb{position:fixed;top:110px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);padding:6px 16px;border-radius:20px;font-size:.8rem;color:var(--muted);z-index:900;display:none}
 .breadcrumb.show{display:block}
 .breadcrumb b{color:var(--accent)}
 
@@ -148,6 +166,21 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .stat:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 45px var(--glow)}
 .stat .num{font-size:2.6rem;font-weight:900;color:var(--accent);display:block;line-height:1.2}
 .stat .label{font-size:.88rem;color:var(--muted)}
+
+/* ============ داشبورد ============ */
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px}
+.dash-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;transition:all .3s}
+.dash-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+.dash-item .v{font-size:1.6rem;font-weight:900;color:var(--accent)}
+.dash-item .k{font-size:.75rem;color:var(--muted)}
+
+/* ============ اهداف ============ */
+.goals{display:grid;gap:14px;margin-top:20px}
+.goal{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 22px}
+.goal-head{display:flex;justify-content:space-between;margin-bottom:10px;font-size:.9rem;font-weight:600}
+.goal-head span:last-child{color:var(--accent)}
+.goal-bar{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden}
+.goal-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width 1.5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px var(--glow)}
 
 /* ============ کارت‌ها ============ */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
@@ -164,6 +197,13 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .about-box img:hover{transform:scale(1.06) rotate(-3deg)}
 .about-text{flex:1;min-width:260px;color:var(--muted)}
 
+/* ============ دستاوردها ============ */
+.achievements{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.achievement{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:10px;transition:all .3s;cursor:pointer}
+.achievement:hover{border-color:var(--accent);transform:scale(1.05);box-shadow:0 10px 30px var(--glow)}
+.achievement .emoji{font-size:1.6rem}
+.achievement .txt{font-size:.85rem;font-weight:600}
+
 /* ============ مهارت‌ها ============ */
 .skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 .skills{display:grid;gap:18px}
@@ -174,12 +214,13 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .skill-bar{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden}
 .skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px var(--glow)}
 
-/* نمودار میله‌ای */
-.bar-chart{display:flex;align-items:flex-end;justify-content:space-around;height:240px;gap:14px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
-.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
-.bar{width:100%;max-width:40px;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:8px 8px 0 0;height:0;transition:height 1.5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 15px var(--glow);position:relative}
-.bar::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--accent);font-weight:700}
-.bar-label{font-size:.7rem;color:var(--muted);text-align:center}
+/* نمودار راداری */
+.radar-chart{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;display:flex;align-items:center;justify-content:center}
+.radar-chart svg{width:100%;max-width:320px;height:auto}
+.radar-grid{fill:none;stroke:var(--border);stroke-width:1}
+.radar-axis{stroke:var(--border);stroke-width:1}
+.radar-area{fill:var(--glow);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;transition:all 1.5s cubic-bezier(.2,.8,.2,1)}
+.radar-label{fill:var(--muted);font-size:10px;font-weight:600}
 
 /* ============ فیلتر بازی‌ها ============ */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
@@ -192,7 +233,7 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .download-links a:hover{background:var(--accent);color:#000;border-color:var(--accent);transform:translateY(-2px)}
 .game-card.hidden{display:none}
 
-/* ============ پیج‌ها با پیش‌نمایش ============ */
+/* ============ پیج‌ها ============ */
 .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .social-item{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:all .4s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
 .social-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),transparent);opacity:0;transition:opacity .3s}
@@ -200,7 +241,7 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .social-item:hover::before{opacity:.1}
 .social-item .ico{font-size:1.6rem;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--glow);border-radius:14px;flex-shrink:0}
 .social-item .txt{flex:1;min-width:0}
-.social-item .name{font-weight:700;color:var(--text);font-size:.95rem}
+.social-item .name{font-weight:700;color:var(--text);font-size:.95rem;display:flex;align-items:center;gap:6px}
 .social-item .handle{font-size:.78rem;color:var(--muted);direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ============ مینی‌گیم ============ */
@@ -230,24 +271,24 @@ h2::before{content:'';position:absolute;bottom:-10px;left:0;width:70px;height:4p
 .blog-meta{margin-top:12px;font-size:.8rem;color:var(--accent);font-weight:600}
 
 /* ============ تایم‌لاین ============ */
-.timeline{position:relative;padding-left:30px}
-html[dir="rtl"] .timeline{padding-left:0;padding-right:30px}
-.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
-html[dir="rtl"] .timeline::before{left:auto;right:8px}
+.timeline{position:relative;padding-right:30px}
+.timeline::before{content:'';position:absolute;right:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
 .tl-item{position:relative;margin-bottom:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 24px;transition:all .4s}
-.tl-item:hover{border-color:var(--accent);transform:translateX(6px)}
-html[dir="rtl"] .tl-item:hover{transform:translateX(-6px)}
-.tl-item::before{content:'';position:absolute;left:-30px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--glow);border:3px solid var(--bg)}
-html[dir="rtl"] .tl-item::before{left:auto;right:-30px}
+.tl-item:hover{border-color:var(--accent);transform:translateX(-6px)}
+.tl-item::before{content:'';position:absolute;right:-30px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--glow);border:3px solid var(--bg)}
 .tl-item h4{color:var(--accent);font-size:1rem;margin-bottom:4px}
 .tl-item span{color:var(--muted);font-size:.85rem}
 
-/* ============ دستاوردها ============ */
-.achievements{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.achievement{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:10px;transition:all .3s;cursor:pointer}
-.achievement:hover{border-color:var(--accent);transform:scale(1.05);box-shadow:0 10px 30px var(--glow)}
-.achievement .emoji{font-size:1.6rem}
-.achievement .txt{font-size:.85rem;font-weight:600}
+/* ============ تقویم رویدادها ============ */
+.calendar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-top:20px}
+.calendar h3{color:var(--accent);margin-bottom:16px;font-size:1.1rem}
+.cal-item{display:flex;gap:14px;padding:12px;border-bottom:1px solid var(--border);transition:all .3s}
+.cal-item:last-child{border-bottom:none}
+.cal-item:hover{background:var(--bg2);border-radius:10px}
+.cal-date{background:var(--glow);color:var(--accent);padding:8px 12px;border-radius:10px;font-weight:700;font-size:.85rem;min-width:80px;text-align:center}
+.cal-info{flex:1}
+.cal-info h4{font-size:.95rem;color:var(--text)}
+.cal-info p{font-size:.8rem;color:var(--muted)}
 
 /* ============ نظرات ============ */
 .testimonials{position:relative;overflow:hidden}
@@ -266,13 +307,11 @@ html[dir="rtl"] .tl-item::before{left:auto;right:-30px}
 .article-box p{color:var(--muted);text-align:justify;margin-bottom:14px}
 .article-box h4{color:var(--accent);margin:28px 0 12px;font-size:1.1rem}
 .game-list{list-style:none;margin:10px 0 22px}
-.game-list li{padding:12px 18px;margin-bottom:8px;background:var(--bg2);border-radius:12px;border-left:3px solid var(--accent);color:var(--muted);font-size:.93rem;transition:all .3s}
-.game-list li:hover{transform:translateX(6px);border-left-color:var(--accent2)}
-html[dir="rtl"] .game-list li{border-left:none;border-right:3px solid var(--accent)}
-html[dir="rtl"] .game-list li:hover{transform:translateX(-6px)}
+.game-list li{padding:12px 18px;margin-bottom:8px;background:var(--bg2);border-radius:12px;border-right:3px solid var(--accent);color:var(--muted);font-size:.93rem;transition:all .3s}
+.game-list li:hover{transform:translateX(-6px);border-right-color:var(--accent2)}
 .game-list a{color:var(--accent);font-weight:700}
 .game-list a:hover{text-decoration:underline}
-.article-note{margin-top:24px;padding:14px;background:var(--glow);border-radius:12px;text-align:center;color:var(--accent);font-weight:700}
+.article-note{margin-top:24px;padding:14px;background:var(--glow);border-radius:12px;text-align:center;color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 
 /* ============ اشتراک‌گذاری ============ */
 .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
@@ -289,7 +328,7 @@ html[dir="rtl"] .game-list li:hover{transform:translateX(-6px)}
 .contact-item .info{flex:1;min-width:0}
 .contact-item .label{font-size:.78rem;color:var(--muted)}
 .contact-item .value{font-size:.95rem;color:var(--text);font-weight:600;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.contact-item .copy-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:8px;font-size:.75rem;transition:all .2s}
+.contact-item .copy-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:8px;font-size:.75rem;transition:all .2s;flex-shrink:0}
 .contact-item .copy-btn:hover{background:var(--accent);color:#000}
 .contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px;backdrop-filter:blur(10px)}
 .form-row{margin-bottom:18px}
@@ -305,37 +344,44 @@ html[dir="rtl"] .game-list li:hover{transform:translateX(-6px)}
 .qr-box h4{color:var(--accent);margin-bottom:14px;font-size:1rem}
 #qrCanvas{background:#fff;border-radius:12px;padding:10px;max-width:100%}
 
-/* ============ داشبورد آمار ============ */
-.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px}
-.dash-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;transition:all .3s}
-.dash-item:hover{border-color:var(--accent);transform:translateY(-3px)}
-.dash-item .v{font-size:1.6rem;font-weight:900;color:var(--accent)}
-.dash-item .k{font-size:.75rem;color:var(--muted)}
+/* ============ Canvas آرت ============ */
+.canvas-art-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center}
+#artCanvas{background:var(--bg2);border-radius:14px;cursor:crosshair;border:1px solid var(--border);max-width:100%;touch-action:none}
+.art-controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.art-color-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:transform .2s}
+.art-color-btn:hover{transform:scale(1.15)}
+.art-color-btn.active{border-color:var(--text);transform:scale(1.15)}
 
-/* ============ تقویم ============ */
-.calendar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-top:20px}
-.calendar h3{color:var(--accent);margin-bottom:16px;font-size:1.1rem}
-.cal-item{display:flex;gap:14px;padding:12px;border-bottom:1px solid var(--border);transition:all .3s}
-.cal-item:last-child{border-bottom:none}
-.cal-item:hover{background:var(--bg2);border-radius:10px}
-.cal-date{background:var(--glow);color:var(--accent);padding:8px 12px;border-radius:10px;font-weight:700;font-size:.85rem;min-width:70px;text-align:center}
-.cal-info{flex:1}
-.cal-info h4{font-size:.95rem;color:var(--text)}
-.cal-info p{font-size:.8rem;color:var(--muted)}
+/* ============ چالش روزانه ============ */
+.daily-challenge{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:var(--r);padding:32px;text-align:center;color:#000;margin-top:20px}
+.daily-challenge h3{font-size:1.4rem;margin-bottom:10px}
+.daily-challenge p{margin-bottom:16px;font-weight:600}
+.daily-challenge .btn{background:#000;color:var(--accent)}
+
+/* ============ دکمه‌های میانبر پایین ============ */
+.quick-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--bg2);border-top:1px solid var(--border);z-index:990;display:flex;justify-content:center;gap:6px;padding:10px 12px;backdrop-filter:blur(20px);box-shadow:0 -10px 30px rgba(0,0,0,.3);overflow-x:auto}
+.quick-bar::-webkit-scrollbar{display:none}
+.quick-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.7rem;font-weight:600;transition:all .3s;text-decoration:none;white-space:nowrap;min-width:70px}
+.quick-btn .ico{font-size:1.2rem}
+.quick-btn:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px var(--glow)}
+.quick-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border-color:var(--accent)}
 
 /* ============ فوتر ============ */
-footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem;margin-top:40px}
+footer{text-align:center;padding:50px 24px 100px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem;margin-top:40px;position:relative}
 .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
 .footer-links a{color:var(--accent);transition:opacity .3s}
 .footer-links a:hover{opacity:.6}
+.footer-flag{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;background:var(--card);border:1px solid var(--border);border-radius:20px;font-size:.85rem;font-weight:600}
+.footer-flag .flag{width:26px;height:18px}
+.footer-verified{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.8rem;color:var(--muted)}
 
 /* ============ دکمه بالا ============ */
-#to-top{position:fixed;bottom:28px;right:28px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;font-size:1.3rem;cursor:pointer;opacity:0;visibility:hidden;transition:all .4s;z-index:999;box-shadow:0 10px 30px var(--glow)}
+#to-top{position:fixed;bottom:90px;right:28px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;font-size:1.3rem;cursor:pointer;opacity:0;visibility:hidden;transition:all .4s;z-index:999;box-shadow:0 10px 30px var(--glow)}
 #to-top.show{opacity:1;visibility:visible}
 #to-top:hover{transform:translateY(-5px) scale(1.1)}
 
 /* ============ FAB ============ */
-.fab{position:fixed;bottom:90px;right:28px;z-index:998}
+.fab{position:fixed;bottom:160px;right:28px;z-index:998}
 .fab-main{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;font-size:1.4rem;cursor:pointer;box-shadow:0 10px 30px var(--glow);transition:all .4s;display:flex;align-items:center;justify-content:center}
 .fab-main:hover{transform:rotate(90deg) scale(1.1)}
 .fab-menu{position:absolute;bottom:64px;right:0;display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transform:translateY(20px);transition:all .4s}
@@ -349,20 +395,20 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 #lightbox img{max-width:90%;max-height:90%;border-radius:20px;border:3px solid var(--accent);box-shadow:0 0 70px var(--glow)}
 
 /* ============ Toast ============ */
-#toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--accent);color:var(--text);padding:12px 24px;border-radius:14px;font-size:.9rem;z-index:4000;opacity:0;visibility:hidden;transition:all .4s;box-shadow:0 10px 40px var(--glow);max-width:90%}
+#toast{position:fixed;bottom:150px;left:50%;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--accent);color:var(--text);padding:12px 24px;border-radius:14px;font-size:.9rem;z-index:4000;opacity:0;visibility:hidden;transition:all .4s;box-shadow:0 10px 40px var(--glow);max-width:90%}
 #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* ============ موسیقی ============ */
-.music-player{position:fixed;bottom:28px;left:28px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:998;box-shadow:var(--shadow);transition:all .3s}
+.music-player{position:fixed;bottom:90px;left:28px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:8px;z-index:998;box-shadow:var(--shadow);transition:all .3s}
 .music-player:hover{border-color:var(--accent)}
-.music-player button{width:34px;height:34px;border-radius:50%;border:none;background:var(--accent);color:#000;cursor:pointer;font-size:1rem;transition:transform .2s}
+.music-player button{width:34px;height:34px;border-radius:50%;border:none;background:var(--accent);color:#000;cursor:pointer;font-size:.9rem;transition:transform .2s;display:flex;align-items:center;justify-content:center}
 .music-player button:hover{transform:scale(1.1)}
-.music-player .track-info{font-size:.82rem;color:var(--muted);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-player .track-info{font-size:.78rem;color:var(--muted);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .music-player.playing .vinyl{animation:spin 3s linear infinite}
 .vinyl{display:inline-block}
 
 /* ============ چت‌بات ============ */
-.chatbot{position:fixed;bottom:28px;left:28px;z-index:998;display:none}
+.chatbot{position:fixed;bottom:90px;left:28px;z-index:998;display:none}
 .chatbot.show{display:block}
 .chat-window{width:300px;height:400px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .chat-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
@@ -380,18 +426,25 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
   .nav-links{display:none}
   #menu-btn{display:flex}
   h2{font-size:1.8rem}
-  section{padding:90px 20px 50px}
+  section{padding:90px 20px 80px}
   .skills-layout{grid-template-columns:1fr}
   .contact-wrapper{grid-template-columns:1fr}
+  .iran-bar{display:none}
+  .breadcrumb{top:70px}
 }
 @media(max-width:600px){
   .hero img{width:140px;height:140px}
   .about-box{flex-direction:column;text-align:center}
   .stat .num{font-size:2rem}
-  .music-player{bottom:86px;left:14px;padding:8px 12px}
-  #to-top{bottom:20px;right:20px;width:44px;height:44px}
-  .fab{bottom:150px;right:20px}
+  .music-player{bottom:150px;left:14px;padding:6px 10px}
+  .music-player .track-info{display:none}
+  #to-top{bottom:120px;right:20px;width:44px;height:44px}
+  .fab{bottom:220px;right:20px}
   .chat-window{width:280px;height:360px}
+  .quick-btn{padding:6px 10px;min-width:60px;font-size:.65rem}
+  .quick-btn .ico{font-size:1rem}
+  footer{padding-bottom:110px}
+  #toast{bottom:160px}
 }
 </style>
 </head>
@@ -403,9 +456,10 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- نوار پیشرفت -->
 <div id="progress"></div>
 
-<!-- پس‌زمینه زنده -->
+<!-- پس‌زمینه -->
 <div class="live-bg"></div>
 <canvas id="particles"></canvas>
+<div class="stars" id="stars"></div>
 
 <!-- افکت موس -->
 <div id="cursor-glow"></div>
@@ -413,85 +467,122 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- هدر -->
 <header id="header">
   <nav>
-    <div class="logo" data-key="logo">Amirreza Gholami</div>
+    <div class="logo-wrap">
+      <span class="flag" title="ایران">
+        <svg viewBox="0 0 300 200">
+          <rect width="300" height="66.6" fill="#239f40"/>
+          <rect y="66.6" width="300" height="66.6" fill="#fff"/>
+          <rect y="133.2" width="300" height="66.8" fill="#da0000"/>
+        </svg>
+      </span>
+      <div class="logo" data-key="logo">امیررضا غلامی</div>
+      <span class="verified" title="حساب رسمی تأیید شده">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </span>
+    </div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about" data-key="nav_about">About</a></li>
-      <li><a href="#skills" data-key="nav_skills">Skills</a></li>
-      <li><a href="#games" data-key="nav_games">Games</a></li>
-      <li><a href="#pages" data-key="nav_pages">Pages</a></li>
-      <li><a href="#blog" data-key="nav_blog">Blog</a></li>
-      <li><a href="#article" data-key="nav_article">Article</a></li>
-      <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+      <li><a href="#about" data-key="nav_about">بیوگرافی</a></li>
+      <li><a href="#skills" data-key="nav_skills">مهارت‌ها</a></li>
+      <li><a href="#games" data-key="nav_games">بازی‌ها</a></li>
+      <li><a href="#pages" data-key="nav_pages">پیج‌ها</a></li>
+      <li><a href="#blog" data-key="nav_blog">وبلاگ</a></li>
+      <li><a href="#article" data-key="nav_article">مقاله</a></li>
+      <li><a href="#contact" data-key="nav_contact">تماس</a></li>
     </ul>
     <div class="actions">
-      <button class="icon-btn" onclick="openSearch()" title="Search">🔍</button>
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">🌙</button>
-      <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">فا</button>
-      <button class="icon-btn" onclick="toggleSettings()" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="openSearch()" title="جستجو">🔍</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تم">🌙</button>
+      <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="زبان">EN</button>
+      <button class="icon-btn" onclick="toggleSettings()" title="تنظیمات">⚙️</button>
       <button class="icon-btn" id="menu-btn" onclick="openMenu()">☰</button>
     </div>
   </nav>
 </header>
 
+<!-- نوار ایران: ساعت و تقویم -->
+<div class="iran-bar" id="iranBar">
+  <span class="flag">
+    <svg viewBox="0 0 300 200">
+      <rect width="300" height="66.6" fill="#239f40"/>
+      <rect y="66.6" width="300" height="66.6" fill="#fff"/>
+      <rect y="133.2" width="300" height="66.8" fill="#da0000"/>
+    </svg>
+  </span>
+  <div>
+    <div class="time" id="iranTime">--:--:--</div>
+    <div class="date" id="iranDateShamsi">--</div>
+    <div class="date" id="iranDateMiladi">--</div>
+  </div>
+</div>
+
 <!-- Breadcrumb -->
-<div class="breadcrumb" id="breadcrumb">You are in: <b id="bcCurrent">Home</b></div>
+<div class="breadcrumb" id="breadcrumb">شما اینجا هستید: <b id="bcCurrent">خانه</b></div>
 
 <!-- جستجو -->
 <div class="search-box" id="searchBox">
   <button class="search-close" onclick="closeSearch()">✕</button>
   <div class="search-inner">
-    <input type="text" id="searchInput" placeholder="Search..." oninput="performSearch(this.value)" autofocus>
+    <input type="text" id="searchInput" placeholder="جستجو..." oninput="performSearch(this.value)" autofocus>
     <div class="search-results" id="searchResults"></div>
   </div>
 </div>
 
 <!-- پنل تنظیمات -->
 <div class="settings-panel" id="settingsPanel">
-  <h4 data-key="set_color">Accent Color</h4>
+  <h4 data-key="set_color">رنگ اصلی</h4>
   <div class="color-row">
     <div class="color-dot active" style="background:#f5b301" onclick="setColor('gold',this)"></div>
     <div class="color-dot" style="background:#3b82f6" onclick="setColor('blue',this)"></div>
     <div class="color-dot" style="background:#10b981" onclick="setColor('green',this)"></div>
     <div class="color-dot" style="background:#a855f7" onclick="setColor('purple',this)"></div>
     <div class="color-dot" style="background:#ef4444" onclick="setColor('red',this)"></div>
+    <div class="color-dot" style="background:#06b6d4" onclick="setColor('cyan',this)"></div>
+    <div class="color-dot" style="background:#ec4899" onclick="setColor('pink',this)"></div>
   </div>
-  <h4 data-key="set_theme">Theme Mode</h4>
+  <h4 data-key="set_theme">حالت تم</h4>
   <div class="color-row">
-    <button class="icon-btn" onclick="applyTheme('dark')" title="Dark">🌙</button>
-    <button class="icon-btn" onclick="applyTheme('light')" title="Light">☀️</button>
-    <button class="icon-btn" onclick="applyTheme('auto')" title="Auto">🔄</button>
+    <button class="icon-btn" onclick="applyTheme('dark')" title="تاریک">🌙</button>
+    <button class="icon-btn" onclick="applyTheme('light')" title="روشن">☀️</button>
+    <button class="icon-btn" onclick="applyTheme('auto')" title="خودکار">🔄</button>
   </div>
-  <h4 data-key="set_more">More</h4>
+  <h4 data-key="set_more">بیشتر</h4>
   <div class="color-row">
-    <button class="icon-btn" onclick="toggleSound()" title="Sound">🔊</button>
-    <button class="icon-btn" onclick="enableNotifications()" title="Notifications">🔔</button>
-    <button class="icon-btn" onclick="installPWA()" title="Install App">📲</button>
-    <button class="icon-btn" onclick="resetSettings()" title="Reset">♻️</button>
+    <button class="icon-btn" onclick="toggleSound()" title="صدا">🔊</button>
+    <button class="icon-btn" onclick="enableNotifications()" title="اعلان">🔔</button>
+    <button class="icon-btn" onclick="installPWA()" title="نصب اپ">📲</button>
+    <button class="icon-btn" onclick="exportSettings()" title="خروجی">📤</button>
+    <button class="icon-btn" onclick="importSettings()" title="ورودی">📥</button>
+    <button class="icon-btn" onclick="resetSettings()" title="بازنشانی">♻️</button>
   </div>
 </div>
 
 <!-- منوی موبایل -->
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-close" onclick="closeMenu()">✕</button>
-  <a href="#about" onclick="closeMenu()" data-key="nav_about">About</a>
-  <a href="#skills" onclick="closeMenu()" data-key="nav_skills">Skills</a>
-  <a href="#games" onclick="closeMenu()" data-key="nav_games">Games</a>
-  <a href="#pages" onclick="closeMenu()" data-key="nav_pages">Pages</a>
-  <a href="#blog" onclick="closeMenu()" data-key="nav_blog">Blog</a>
-  <a href="#article" onclick="closeMenu()" data-key="nav_article">Article</a>
-  <a href="#contact" onclick="closeMenu()" data-key="nav_contact">Contact</a>
+  <a href="#about" onclick="closeMenu()" data-key="nav_about">بیوگرافی</a>
+  <a href="#skills" onclick="closeMenu()" data-key="nav_skills">مهارت‌ها</a>
+  <a href="#games" onclick="closeMenu()" data-key="nav_games">بازی‌ها</a>
+  <a href="#pages" onclick="closeMenu()" data-key="nav_pages">پیج‌ها</a>
+  <a href="#blog" onclick="closeMenu()" data-key="nav_blog">وبلاگ</a>
+  <a href="#article" onclick="closeMenu()" data-key="nav_article">مقاله</a>
+  <a href="#contact" onclick="closeMenu()" data-key="nav_contact">تماس</a>
 </div>
 
 <!-- Hero -->
 <section class="hero">
   <div class="hero-img-wrap">
-    <img src="profile.jpg" alt="Amirreza Gholami" onclick="openLightbox(this.src)">
+    <img src="profile.jpg" alt="امیررضا غلامی" onclick="openLightbox(this.src)">
   </div>
-  <h1 data-key="hero_name">Amirreza Gholami</h1>
+  <h1>
+    <span data-key="hero_name">امیررضا غلامی</span>
+    <span class="verified" title="حساب رسمی تأیید شده">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    </span>
+  </h1>
   <p class="tagline"><span id="typewriter"></span><span class="cursor"></span></p>
   <div class="hero-btns">
-    <a href="#about" class="btn btn-primary" data-key="hero_btn1">Explore</a>
-    <a href="#games" class="btn btn-ghost" data-key="hero_btn2">My Games</a>
+    <a href="#about" class="btn btn-primary" data-key="hero_btn1">کاوش کن</a>
+    <a href="#games" class="btn btn-ghost" data-key="hero_btn2">بازی‌های من</a>
   </div>
   <div class="scroll-indicator">⌄</div>
 </section>
@@ -499,62 +590,82 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- آمار + داشبورد -->
 <section style="padding-top:0">
   <div class="stats">
-    <div class="stat reveal"><span class="num" data-count="6">0</span><span class="label" data-key="stat_games">Games</span></div>
-    <div class="stat reveal"><span class="num" data-count="7">0</span><span class="label" data-key="stat_pages">Social Pages</span></div>
-    <div class="stat reveal"><span class="num" data-count="4">0</span><span class="label" data-key="stat_fields">Fields</span></div>
-    <div class="stat reveal"><span class="num" data-count="100">0</span><span class="label" data-key="stat_passion">% Passion</span></div>
+    <div class="stat reveal"><span class="num" data-count="6">0</span><span class="label" data-key="stat_games">بازی</span></div>
+    <div class="stat reveal"><span class="num" data-count="7">0</span><span class="label" data-key="stat_pages">شبکه اجتماعی</span></div>
+    <div class="stat reveal"><span class="num" data-count="4">0</span><span class="label" data-key="stat_fields">حوزه</span></div>
+    <div class="stat reveal"><span class="num" data-count="100">0</span><span class="label" data-key="stat_passion">٪ عشق</span></div>
   </div>
   <div class="dashboard reveal">
-    <div class="dash-item"><div class="v" id="dashVisits">0</div><div class="k" data-key="dash_visits">Visits</div></div>
-    <div class="dash-item"><div class="v" id="dashClicks">0</div><div class="k" data-key="dash_clicks">Clicks</div></div>
-    <div class="dash-item"><div class="v" id="dashTime">0s</div><div class="k" data-key="dash_time">Time on site</div></div>
-    <div class="dash-item"><div class="v" id="dashScore">0</div><div class="k" data-key="dash_score">Game score</div></div>
+    <div class="dash-item"><div class="v" id="dashVisits">0</div><div class="k" data-key="dash_visits">بازدید</div></div>
+    <div class="dash-item"><div class="v" id="dashClicks">0</div><div class="k" data-key="dash_clicks">کلیک</div></div>
+    <div class="dash-item"><div class="v" id="dashTime">0s</div><div class="k" data-key="dash_time">زمان حضور</div></div>
+    <div class="dash-item"><div class="v" id="dashScore">0</div><div class="k" data-key="dash_score">امتیاز بازی</div></div>
+  </div>
+</section>
+
+<!-- چالش روزانه -->
+<section id="daily">
+  <div class="daily-challenge reveal">
+    <h3 data-key="daily_title">چالش روزانه 🎯</h3>
+    <p data-key="daily_desc">چالش امروز رو کامل کن و امتیاز بگیر!</p>
+    <button class="btn" onclick="startDailyChallenge()" data-key="daily_btn">شروع چالش</button>
   </div>
 </section>
 
 <!-- بیوگرافی -->
 <section id="about">
-  <h2 class="reveal" data-key="about_title">Biography</h2>
+  <h2 class="reveal" data-key="about_title">بیوگرافی</h2>
   <div class="about-box reveal">
-    <img src="profile.jpg" alt="Amirreza Gholami" onclick="openLightbox(this.src)">
+    <img src="profile.jpg" alt="امیررضا غلامی" onclick="openLightbox(this.src)">
     <div class="about-text">
       <p data-key="about_p1"></p><br>
       <p data-key="about_p2"></p>
     </div>
   </div>
   <div class="achievements reveal">
-    <div class="achievement" onclick="showToast('🎮 6 published games')"><span class="emoji">🏆</span><span class="txt" data-key="ach1">6 Games Published</span></div>
-    <div class="achievement" onclick="showToast('🌐 Bilingual website')"><span class="emoji">🌟</span><span class="txt" data-key="ach2">Bilingual Site</span></div>
-    <div class="achievement" onclick="showToast('💻 4+ Years Coding')"><span class="emoji">💻</span><span class="txt" data-key="ach3">4+ Years Coding</span></div>
-    <div class="achievement" onclick="showToast('⚽ Football Player')"><span class="emoji">⚽</span><span class="txt" data-key="ach4">Football Player</span></div>
+    <div class="achievement" onclick="showToast('🎮 ۶ بازی منتشرشده')"><span class="emoji">🏆</span><span class="txt" data-key="ach1">۶ بازی منتشرشده</span></div>
+    <div class="achievement" onclick="showToast('🌐 سایت دوزبانه')"><span class="emoji">🌟</span><span class="txt" data-key="ach2">سایت دوزبانه</span></div>
+    <div class="achievement" onclick="showToast('💻 ۴+ سال کدنویسی')"><span class="emoji">💻</span><span class="txt" data-key="ach3">۴+ سال کدنویسی</span></div>
+    <div class="achievement" onclick="showToast('⚽ فوتبالیست')"><span class="emoji">⚽</span><span class="txt" data-key="ach4">فوتبالیست</span></div>
   </div>
 </section>
 
-<!-- مهارت‌ها + نمودار -->
+<!-- اهداف -->
+<section id="goals">
+  <h2 class="reveal" data-key="goals_title">اهداف من</h2>
+  <div class="goals reveal">
+    <div class="goal"><div class="goal-head"><span data-key="goal1">انتشار ۱۰ بازی</span><span>60%</span></div><div class="goal-bar"><div class="goal-fill" data-w="60"></div></div></div>
+    <div class="goal"><div class="goal-head"><span data-key="goal2">رسیدن به ۱۰ هزار فالوور</span><span>45%</span></div><div class="goal-bar"><div class="goal-fill" data-w="45"></div></div></div>
+    <div class="goal"><div class="goal-head"><span data-key="goal3">یادگیری هوش مصنوعی پیشرفته</span><span>70%</span></div><div class="goal-bar"><div class="goal-fill" data-w="70"></div></div></div>
+    <div class="goal"><div class="goal-head"><span data-key="goal4">فوتبال حرفه‌ای</span><span>50%</span></div><div class="goal-bar"><div class="goal-fill" data-w="50"></div></div></div>
+  </div>
+</section>
+
+<!-- مهارت‌ها + نمودار راداری -->
 <section id="skills">
-  <h2 class="reveal" data-key="skills_title">Skills</h2>
+  <h2 class="reveal" data-key="skills_title">مهارت‌ها</h2>
   <div class="skills-layout">
     <div class="skills reveal">
-      <div class="skill-item" onclick="showToast('Game Dev: Unity, Android Studio, Godot')"><div class="skill-head"><span data-key="sk1">Game Development</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
-      <div class="skill-item" onclick="showToast('Web: HTML, CSS, JS, React')"><div class="skill-head"><span data-key="sk2">Web Programming</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
-      <div class="skill-item" onclick="showToast('AI: ML, NLP, Computer Vision')"><div class="skill-head"><span data-key="sk3">Artificial Intelligence</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
-      <div class="skill-item" onclick="showToast('Football: 5+ years experience')"><div class="skill-head"><span data-key="sk4">Football</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div></div>
-      <div class="skill-item" onclick="showToast('Acting: theater & film')"><div class="skill-head"><span data-key="sk5">Acting</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item" onclick="showToast('Game Dev: Unity, Android Studio, Godot')"><div class="skill-head"><span data-key="sk1">ساخت بازی</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item" onclick="showToast('Web: HTML, CSS, JS, React')"><div class="skill-head"><span data-key="sk2">برنامه‌نویسی وب</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item" onclick="showToast('AI: ML, NLP, Computer Vision')"><div class="skill-head"><span data-key="sk3">هوش مصنوعی</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-item" onclick="showToast('Football: 5+ years experience')"><div class="skill-head"><span data-key="sk4">فوتبال</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div></div>
+      <div class="skill-item" onclick="showToast('Acting: theater & film')"><div class="skill-head"><span data-key="sk5">بازیگری</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
     </div>
-    <div class="bar-chart reveal" id="barChart">
-      <div class="bar-wrap"><div class="bar" data-h="90" data-val="90%"></div><div class="bar-label" data-key="sk1">Game</div></div>
-      <div class="bar-wrap"><div class="bar" data-h="85" data-val="85%"></div><div class="bar-label" data-key="sk2">Web</div></div>
-      <div class="bar-wrap"><div class="bar" data-h="75" data-val="75%"></div><div class="bar-label" data-key="sk3">AI</div></div>
-      <div class="bar-wrap"><div class="bar" data-h="92" data-val="92%"></div><div class="bar-label" data-key="sk4">Football</div></div>
-      <div class="bar-wrap"><div class="bar" data-h="80" data-val="80%"></div><div class="bar-label" data-key="sk5">Acting</div></div>
+    <div class="radar-chart reveal">
+      <svg viewBox="0 0 300 300" id="radarSvg">
+        <g id="radarGrid"></g>
+        <polygon id="radarArea" class="radar-area" points=""></polygon>
+        <g id="radarLabels"></g>
+      </svg>
     </div>
   </div>
 </section>
 
 <!-- برنامه‌نویسی -->
 <section id="programming">
-  <h2 class="reveal" data-key="prog_title">Programming</h2>
-  <div class="cards">
+  <h2 class="reveal" data-key="prog_title">برنامه‌نویسی</h2>
+  <div class="cards" id="progCards">
     <div class="card reveal"><h3 data-key="prog_c1_t"></h3><p data-key="prog_c1_p"></p></div>
     <div class="card reveal"><h3 data-key="prog_c2_t"></h3><p data-key="prog_c2_p"></p></div>
     <div class="card reveal"><h3 data-key="prog_c3_t"></h3><p data-key="prog_c3_p"></p></div>
@@ -563,7 +674,7 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 
 <!-- بازیگری و فوتبال -->
 <section id="acting">
-  <h2 class="reveal" data-key="act_title">Acting & Football</h2>
+  <h2 class="reveal" data-key="act_title">بازیگری و فوتبال</h2>
   <div class="cards">
     <div class="card reveal"><h3 data-key="act_c1_t"></h3><p data-key="act_c1_p"></p></div>
     <div class="card reveal"><h3 data-key="act_c2_t"></h3><p data-key="act_c2_p"></p></div>
@@ -573,12 +684,12 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 
 <!-- بازی‌ها -->
 <section id="games">
-  <h2 class="reveal" data-key="games_title">Games</h2>
+  <h2 class="reveal" data-key="games_title">بازی‌ها</h2>
   <div class="filters reveal">
-    <button class="filter-btn active" onclick="filterGames('all',this)" data-key="f_all">All</button>
-    <button class="filter-btn" onclick="filterGames('action',this)" data-key="f_action">Action</button>
-    <button class="filter-btn" onclick="filterGames('puzzle',this)" data-key="f_puzzle">Puzzle</button>
-    <button class="filter-btn" onclick="filterGames('sport',this)" data-key="f_sport">Sport</button>
+    <button class="filter-btn active" onclick="filterGames('all',this)" data-key="f_all">همه</button>
+    <button class="filter-btn" onclick="filterGames('action',this)" data-key="f_action">اکشن</button>
+    <button class="filter-btn" onclick="filterGames('puzzle',this)" data-key="f_puzzle">فکری</button>
+    <button class="filter-btn" onclick="filterGames('sport',this)" data-key="f_sport">ورزشی</button>
   </div>
   <div class="cards" id="gamesGrid">
     <div class="card game-card reveal tilt" data-cat="action">
@@ -607,84 +718,106 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
   </div>
 </section>
 
-<!-- مینی‌گیم ۱: کلیک روی نقطه -->
+<!-- مینی‌گیم ۱ -->
 <section id="minigame">
-  <h2 class="reveal" data-key="mini_title">Mini Game</h2>
+  <h2 class="reveal" data-key="mini_title">بازی کوچک</h2>
   <div class="mini-game reveal">
-    <p style="color:var(--muted);margin-bottom:16px" data-key="mini_desc">Click the golden dots as fast as you can!</p>
+    <p style="color:var(--muted);margin-bottom:16px" data-key="mini_desc">روی نقطه‌های طلایی سریع کلیک کن!</p>
     <canvas id="gameCanvas" width="500" height="260"></canvas>
-    <div class="game-score"><span data-key="mini_score">Score:</span> <span id="score">0</span></div>
-    <div class="game-level"><span data-key="mini_level">Level:</span> <span id="level">1</span></div>
+    <div class="game-score"><span data-key="mini_score">امتیاز:</span> <span id="score">0</span></div>
+    <div class="game-level"><span data-key="mini_level">سطح:</span> <span id="level">1</span></div>
   </div>
 </section>
 
 <!-- مینی‌گیم ۲: حافظه -->
 <section id="memorygame">
-  <h2 class="reveal" data-key="mem_title">Memory Game</h2>
+  <h2 class="reveal" data-key="mem_title">بازی حافظه</h2>
   <div class="mini-game reveal">
-    <p style="color:var(--muted);margin-bottom:16px" data-key="mem_desc">Find all matching pairs!</p>
+    <p style="color:var(--muted);margin-bottom:16px" data-key="mem_desc">همه جفت‌ها رو پیدا کن!</p>
     <div class="memory-game" id="memoryGame"></div>
-    <div class="game-score"><span data-key="mem_moves">Moves:</span> <span id="memMoves">0</span> | <span data-key="mem_matches">Matches:</span> <span id="memMatches">0</span>/8</div>
+    <div class="game-score"><span data-key="mem_moves">حرکت:</span> <span id="memMoves">0</span> | <span data-key="mem_matches">جفت:</span> <span id="memMatches">0</span>/8</div>
+  </div>
+</section>
+
+<!-- Canvas آرت -->
+<section id="art">
+  <h2 class="reveal" data-key="art_title">با من نقاشی کن</h2>
+  <div class="canvas-art-box reveal">
+    <p style="color:var(--muted);margin-bottom:16px" data-key="art_desc">با موس چیزی بکش!</p>
+    <canvas id="artCanvas" width="500" height="300"></canvas>
+    <div class="art-controls">
+      <div class="art-color-btn active" style="background:#f5b301" onclick="setArtColor('#f5b301',this)"></div>
+      <div class="art-color-btn" style="background:#ff6b35" onclick="setArtColor('#ff6b35',this)"></div>
+      <div class="art-color-btn" style="background:#3b82f6" onclick="setArtColor('#3b82f6',this)"></div>
+      <div class="art-color-btn" style="background:#10b981" onclick="setArtColor('#10b981',this)"></div>
+      <div class="art-color-btn" style="background:#a855f7" onclick="setArtColor('#a855f7',this)"></div>
+      <div class="art-color-btn" style="background:#ef4444" onclick="setArtColor('#ef4444',this)"></div>
+      <div class="art-color-btn" style="background:#fff" onclick="setArtColor('#fff',this)"></div>
+    </div>
+    <div class="art-controls">
+      <button class="btn btn-ghost" onclick="clearArt()" data-key="art_clear">پاک کردن</button>
+      <button class="btn btn-ghost" onclick="downloadArt()" data-key="art_download">دانلود</button>
+    </div>
   </div>
 </section>
 
 <!-- پیج‌ها -->
 <section id="pages">
-  <h2 class="reveal" data-key="pages_title">Social Media</h2>
+  <h2 class="reveal" data-key="pages_title">شبکه‌های اجتماعی</h2>
   <div class="social-grid">
     <a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank" class="social-item reveal">
       <span class="ico">📸</span>
-      <div class="txt"><div class="name" data-key="s_insta"></div><div class="handle">@amirrezagholamiofficialpage</div></div>
+      <div class="txt"><div class="name"><span data-key="s_insta"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">@amirrezagholamiofficialpage</div></div>
     </a>
     <a href="https://t.me/Amirrezagholami_ir" target="_blank" class="social-item reveal">
       <span class="ico">✈️</span>
-      <div class="txt"><div class="name" data-key="s_telegram"></div><div class="handle">@Amirrezagholami_ir</div></div>
+      <div class="txt"><div class="name"><span data-key="s_telegram"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">@Amirrezagholami_ir</div></div>
     </a>
     <a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank" class="social-item reveal">
       <span class="ico">▶️</span>
-      <div class="txt"><div class="name" data-key="s_youtube"></div><div class="handle">@amirrezagholami_ir</div></div>
+      <div class="txt"><div class="name"><span data-key="s_youtube"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">@amirrezagholami_ir</div></div>
     </a>
     <a href="https://virasty.com/Amirrezagholami_ir/showcase" target="_blank" class="social-item reveal">
       <span class="ico">🌐</span>
-      <div class="txt"><div class="name" data-key="s_virasty"></div><div class="handle">Amirrezagholami_ir</div></div>
+      <div class="txt"><div class="name"><span data-key="s_virasty"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">Amirrezagholami_ir</div></div>
     </a>
     <a href="https://www.aparat.com/amirrezagholami.ir" target="_blank" class="social-item reveal">
       <span class="ico">🎬</span>
-      <div class="txt"><div class="name" data-key="s_aparat"></div><div class="handle">amirrezagholami.ir</div></div>
+      <div class="txt"><div class="name"><span data-key="s_aparat"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">amirrezagholami.ir</div></div>
     </a>
     <a href="https://www.facebook.com/amirrezagholamiofficialpage/" target="_blank" class="social-item reveal">
       <span class="ico">📘</span>
-      <div class="txt"><div class="name" data-key="s_facebook"></div><div class="handle">@amirrezagholamiofficialpage</div></div>
+      <div class="txt"><div class="name"><span data-key="s_facebook"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">@amirrezagholamiofficialpage</div></div>
     </a>
     <a href="https://rubika.ir/page/Amirrezagholami_ir" target="_blank" class="social-item reveal">
       <span class="ico">📱</span>
-      <div class="txt"><div class="name" data-key="s_rubika"></div><div class="handle">Amirrezagholami_ir</div></div>
+      <div class="txt"><div class="name"><span data-key="s_rubika"></span><span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></div><div class="handle">Amirrezagholami_ir</div></div>
     </a>
   </div>
 </section>
 
 <!-- وبلاگ -->
 <section id="blog">
-  <h2 class="reveal" data-key="blog_title">Blog</h2>
+  <h2 class="reveal" data-key="blog_title">وبلاگ</h2>
   <div class="blog-grid">
-    <div class="blog-card reveal" onclick="showToast('Coming soon!')">
+    <div class="blog-card reveal" onclick="showToast('به‌زودی!')">
       <div class="blog-thumb">🎮</div>
-      <div class="blog-body"><h3 data-key="blog1_t"></h3><p data-key="blog1_p"></p><div class="blog-meta">2025 · 5 min read</div></div>
+      <div class="blog-body"><h3 data-key="blog1_t"></h3><p data-key="blog1_p"></p><div class="blog-meta">۱۴۰۴ · ۵ دقیقه</div></div>
     </div>
-    <div class="blog-card reveal" onclick="showToast('Coming soon!')">
+    <div class="blog-card reveal" onclick="showToast('به‌زودی!')">
       <div class="blog-thumb">⚽</div>
-      <div class="blog-body"><h3 data-key="blog2_t"></h3><p data-key="blog2_p"></p><div class="blog-meta">2025 · 4 min read</div></div>
+      <div class="blog-body"><h3 data-key="blog2_t"></h3><p data-key="blog2_p"></p><div class="blog-meta">۱۴۰۴ · ۴ دقیقه</div></div>
     </div>
-    <div class="blog-card reveal" onclick="showToast('Coming soon!')">
+    <div class="blog-card reveal" onclick="showToast('به‌زودی!')">
       <div class="blog-thumb">🤖</div>
-      <div class="blog-body"><h3 data-key="blog3_t"></h3><p data-key="blog3_p"></p><div class="blog-meta">2025 · 6 min read</div></div>
+      <div class="blog-body"><h3 data-key="blog3_t"></h3><p data-key="blog3_p"></p><div class="blog-meta">۱۴۰۴ · ۶ دقیقه</div></div>
     </div>
   </div>
 </section>
 
 <!-- تایم‌لاین -->
 <section id="timeline">
-  <h2 class="reveal" data-key="tl_title">Achievements</h2>
+  <h2 class="reveal" data-key="tl_title">دستاوردها</h2>
   <div class="timeline reveal">
     <div class="tl-item"><h4 data-key="tl1_t"></h4><span data-key="tl1_p"></span></div>
     <div class="tl-item"><h4 data-key="tl2_t"></h4><span data-key="tl2_p"></span></div>
@@ -693,21 +826,21 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
     <div class="tl-item"><h4 data-key="tl5_t"></h4><span data-key="tl5_p"></span></div>
   </div>
   <div class="calendar reveal">
-    <h3 data-key="cal_title">Upcoming Events</h3>
-    <div class="cal-item"><div class="cal-date">Jan 2026</div><div class="cal-info"><h4 data-key="cal1_t">New Game Release</h4><p data-key="cal1_p">Flappy Bird 2.0 coming soon</p></div></div>
-    <div class="cal-item"><div class="cal-date">Feb 2026</div><div class="cal-info"><h4 data-key="cal2_t">AI Workshop</h4><p data-key="cal2_p">Teaching AI basics to beginners</p></div></div>
-    <div class="cal-item"><div class="cal-date">Mar 2026</div><div class="cal-info"><h4 data-key="cal3_t">Football Match</h4><p data-key="cal3_p">Local tournament participation</p></div></div>
+    <h3 data-key="cal_title">رویدادهای پیش‌رو</h3>
+    <div class="cal-item"><div class="cal-date">دی ۱۴۰۴</div><div class="cal-info"><h4 data-key="cal1_t"></h4><p data-key="cal1_p"></p></div></div>
+    <div class="cal-item"><div class="cal-date">بهمن ۱۴۰۴</div><div class="cal-info"><h4 data-key="cal2_t"></h4><p data-key="cal2_p"></p></div></div>
+    <div class="cal-item"><div class="cal-date">اسفند ۱۴۰۴</div><div class="cal-info"><h4 data-key="cal3_t"></h4><p data-key="cal3_p"></p></div></div>
   </div>
 </section>
 
 <!-- نظرات -->
 <section id="testimonials">
-  <h2 class="reveal" data-key="testi_title">What People Say</h2>
+  <h2 class="reveal" data-key="testi_title">نظرات</h2>
   <div class="testimonials reveal">
     <div class="testi-track" id="testiTrack">
-      <div class="testi"><div class="testi-inner"><p>"Amirreza is a talented young developer with great passion for games."</p><div class="author">— A. Player</div></div></div>
-      <div class="testi"><div class="testi-inner"><p>"His games are simple yet addictive. Great work!"</p><div class="author">— M. Reviewer</div></div></div>
-      <div class="testi"><div class="testi-inner"><p>"Impressive portfolio for such a young age."</p><div class="author">— S. Developer</div></div></div>
+      <div class="testi"><div class="testi-inner"><p>"امیررضا یک توسعه‌دهنده جوان بااستعداد با عشق زیاد به بازی‌هاست."</p><div class="author">— A. Player</div></div></div>
+      <div class="testi"><div class="testi-inner"><p>"بازی‌هاش ساده ولی اعتیادآورن. کار عالی!"</p><div class="author">— M. Reviewer</div></div></div>
+      <div class="testi"><div class="testi-inner"><p>"برای این سن کم، پورتفولیوی چشمگیری داره."</p><div class="author">— S. Developer</div></div></div>
     </div>
     <div class="testi-dots" id="testiDots"></div>
   </div>
@@ -715,18 +848,18 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 
 <!-- مقاله -->
 <section id="article">
-  <h2 class="reveal" data-key="article_title">Article</h2>
+  <h2 class="reveal" data-key="article_title">مقاله</h2>
   <div class="article-box reveal">
     <h3 data-key="art_h3"></h3>
     <p data-key="art_p1"></p>
     <h4 data-key="art_h4_1"></h4><p data-key="art_p2"></p>
     <h4 data-key="art_h4_2"></h4><p data-key="art_p3"></p>
     <ul class="game-list">
-      <li><strong data-key="art_li1_t"></strong> <span data-key="art_li1_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.golestan" target="_blank">Myket</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.golestan" target="_blank">Bazaar</a></li>
-      <li><strong data-key="art_li2_t"></strong> <span data-key="art_li2_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.kakeshan" target="_blank">Myket</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.kakeshan" target="_blank">Bazaar</a></li>
-      <li><strong data-key="art_li3_t"></strong> <span data-key="art_li3_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.zehnazma" target="_blank">Myket</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.zehnazma" target="_blank">Bazaar</a></li>
-      <li><strong data-key="art_li4_t"></strong> <span data-key="art_li4_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.neon" target="_blank">Myket</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.neon" target="_blank">Bazaar</a></li>
-      <li><strong data-key="art_li5_t"></strong> <span data-key="art_li5_p"></span> — <a href="https://cafebazaar.ir/app/com.htmltoapk.marneon" target="_blank">Bazaar</a></li>
+      <li><strong data-key="art_li1_t"></strong> <span data-key="art_li1_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.golestan" target="_blank">مایکت</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.golestan" target="_blank">بازار</a></li>
+      <li><strong data-key="art_li2_t"></strong> <span data-key="art_li2_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.kakeshan" target="_blank">مایکت</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.kakeshan" target="_blank">بازار</a></li>
+      <li><strong data-key="art_li3_t"></strong> <span data-key="art_li3_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.zehnazma" target="_blank">مایکت</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.zehnazma" target="_blank">بازار</a></li>
+      <li><strong data-key="art_li4_t"></strong> <span data-key="art_li4_p"></span> — <a href="https://myket.ir/app/com.htmltoapk.neon" target="_blank">مایکت</a> | <a href="https://cafebazaar.ir/app/com.htmltoapk.neon" target="_blank">بازار</a></li>
+      <li><strong data-key="art_li5_t"></strong> <span data-key="art_li5_p"></span> — <a href="https://cafebazaar.ir/app/com.htmltoapk.marneon" target="_blank">بازار</a></li>
       <li><strong data-key="art_li6_t"></strong> <span data-key="art_li6_p"></span></li>
     </ul>
     <h4 data-key="art_h4_3"></h4><p data-key="art_p4"></p>
@@ -744,7 +877,16 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
     <ul class="game-list">
       <li data-key="art_src1"></li><li data-key="art_src2"></li><li data-key="art_src3"></li>
     </ul>
-    <p class="article-note" data-key="art_note"></p>
+    <p class="article-note">
+      <span data-key="art_note">این مقاله توسط ، خبرنگار کشور جمهوری اسلامی ایران نوشته شده است.</span>
+      <span class="flag" style="width:24px;height:16px">
+        <svg viewBox="0 0 300 200">
+          <rect width="300" height="66.6" fill="#239f40"/>
+          <rect y="66.6" width="300" height="66.6" fill="#fff"/>
+          <rect y="133.2" width="300" height="66.8" fill="#da0000"/>
+        </svg>
+      </span>
+    </p>
     <div class="share-row">
       <button class="share-btn" onclick="sharePage('twitter')">𝕏 <span data-key="share_tw"></span></button>
       <button class="share-btn" onclick="sharePage('facebook')">f <span data-key="share_fb"></span></button>
@@ -757,42 +899,50 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 
 <!-- تماس -->
 <section id="contact">
-  <h2 class="reveal" data-key="contact_title">Contact Me</h2>
+  <h2 class="reveal" data-key="contact_title">تماس با من</h2>
   <div class="contact-wrapper">
     <div class="contact-info reveal">
-      <h3 data-key="contact_info">Get in Touch</h3>
+      <h3 data-key="contact_info">راه‌های ارتباطی</h3>
+      <div class="contact-item" onclick="copyPhone()">
+        <div class="ico">📞</div>
+        <div class="info">
+          <div class="label" data-key="ci_phone">شماره تماس</div>
+          <div class="value">+98 922 842 0736</div>
+        </div>
+        <button class="copy-btn" onclick="event.stopPropagation();copyPhone()" data-key="ci_copy">کپی</button>
+      </div>
       <div class="contact-item" onclick="copyEmail()">
         <div class="ico">📧</div>
         <div class="info">
-          <div class="label" data-key="ci_email">Email</div>
+          <div class="label" data-key="ci_email">ایمیل</div>
           <div class="value">amirrezaamirreza275@gmail.com</div>
         </div>
-        <button class="copy-btn" onclick="event.stopPropagation();copyEmail()" data-key="ci_copy">Copy</button>
+        <button class="copy-btn" onclick="event.stopPropagation();copyEmail()" data-key="ci_copy">کپی</button>
       </div>
       <div class="contact-item" onclick="window.open('https://t.me/Amirrezagholami_ir','_blank')">
         <div class="ico">✈️</div>
         <div class="info">
-          <div class="label" data-key="ci_tg">Telegram</div>
+          <div class="label" data-key="ci_tg">تلگرام</div>
           <div class="value">@Amirrezagholami_ir</div>
         </div>
       </div>
       <div class="contact-item" onclick="window.open('https://www.instagram.com/amirrezagholamiofficialpage/','_blank')">
         <div class="ico">📸</div>
         <div class="info">
-          <div class="label" data-key="ci_insta">Instagram</div>
+          <div class="label" data-key="ci_insta">اینستاگرام</div>
           <div class="value">@amirrezagholamiofficialpage</div>
         </div>
       </div>
       <div class="qr-box">
-        <h4 data-key="qr_title">Scan to Visit</h4>
+        <h4 data-key="qr_title">اسکن کن</h4>
         <canvas id="qrCanvas" width="180" height="180"></canvas>
       </div>
     </div>
     <form class="contact-form reveal" onsubmit="submitForm(event)">
-      <div class="form-row"><label data-key="cf_name">Name</label><input type="text" required placeholder="Your name"></div>
-      <div class="form-row"><label data-key="cf_email">Email</label><input type="email" required placeholder="you@example.com"></div>
-      <div class="form-row"><label data-key="cf_msg">Message</label><textarea required placeholder="Write your message..."></textarea></div>
-      <button type="submit" class="btn btn-primary" style="width:100%" data-key="cf_send">Send Message</button>
+      <div class="form-row"><label data-key="cf_name">نام</label><input type="text" required placeholder="نام شما"></div>
+      <div class="form-row"><label data-key="cf_email">ایمیل</label><input type="email" required placeholder="you@example.com"></div>
+      <div class="form-row"><label data-key="cf_msg">پیام</label><textarea required placeholder="پیامت رو بنویس..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%" data-key="cf_send">ارسال پیام</button>
       <div class="form-msg" id="formMsg"></div>
     </form>
   </div>
@@ -801,13 +951,27 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- فوتر -->
 <footer>
   <div class="footer-links">
-    <a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank">Instagram</a>
-    <a href="https://t.me/Amirrezagholami_ir" target="_blank">Telegram</a>
-    <a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank">YouTube</a>
-    <a href="https://www.aparat.com/amirrezagholami.ir" target="_blank">Aparat</a>
+    <a href="https://www.instagram.com/amirrezagholamiofficialpage/" target="_blank">اینستاگرام</a>
+    <a href="https://t.me/Amirrezagholami_ir" target="_blank">تلگرام</a>
+    <a href="https://m.youtube.com/@amirrezagholami_ir" target="_blank">یوتیوب</a>
+    <a href="https://www.aparat.com/amirrezagholami.ir" target="_blank">آپارات</a>
   </div>
   <p data-key="f_copy"></p>
-  <p style="margin-top:8px;font-size:.8rem;opacity:.6">Version 5.0 — Designed with ❤️</p>
+  <div class="footer-flag">
+    <span class="flag">
+      <svg viewBox="0 0 300 200">
+        <rect width="300" height="66.6" fill="#239f40"/>
+        <rect y="66.6" width="300" height="66.6" fill="#fff"/>
+        <rect y="133.2" width="300" height="66.8" fill="#da0000"/>
+      </svg>
+    </span>
+    <span data-key="f_iran">ساخته‌شده در ایران 🇮🇷</span>
+  </div>
+  <div class="footer-verified">
+    <span class="verified small"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+    <span data-key="f_verified">حساب رسمی تأیید شده</span>
+  </div>
+  <p style="margin-top:12px;font-size:.8rem;opacity:.6">Version 8.1 — Designed with ❤️</p>
 </footer>
 
 <!-- دکمه بالا -->
@@ -826,23 +990,23 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- موسیقی -->
 <div class="music-player" id="musicPlayer">
   <button onclick="toggleMusic()" id="musicBtn">▶</button>
+  <button onclick="nextTrack()" id="nextBtn" title="Next">⏭</button>
   <span class="vinyl">🎵</span>
-  <span class="track-info" data-key="music_track">Ambient Loop</span>
-  <audio id="bgMusic" loop></audio>
+  <span class="track-info" id="trackInfo">موسیقی ملایم</span>
 </div>
 
 <!-- چت‌بات -->
 <div class="chatbot" id="chatbot">
   <div class="chat-window">
     <div class="chat-header">
-      <span>💬 Chat with me</span>
+      <span>💬 با من چت کن</span>
       <button onclick="closeChat()">✕</button>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="chat-msg bot">Hi! How can I help you?</div>
+      <div class="chat-msg bot">سلام! چطور می‌تونم کمکت کنم؟</div>
     </div>
     <div class="chat-input">
-      <input type="text" id="chatInput" placeholder="Type..." onkeypress="if(event.key==='Enter')sendChat()">
+      <input type="text" id="chatInput" placeholder="بنویس..." onkeypress="if(event.key==='Enter')sendChat()">
       <button onclick="sendChat()">➤</button>
     </div>
   </div>
@@ -854,61 +1018,29 @@ footer{text-align:center;padding:50px 24px;border-top:1px solid var(--border);co
 <!-- Toast -->
 <div id="toast"></div>
 
+<!-- دکمه‌های میانبر پایین -->
+<div class="quick-bar" id="quickBar">
+  <a href="#about" class="quick-btn" data-key="qb_about"><span class="ico">👤</span><span>بیوگرافی</span></a>
+  <a href="#games" class="quick-btn" data-key="qb_games"><span class="ico">🎮</span><span>بازی‌ها</span></a>
+  <a href="#pages" class="quick-btn" data-key="qb_pages"><span class="ico">📱</span><span>پیج‌ها</span></a>
+  <a href="#article" class="quick-btn" data-key="qb_article"><span class="ico">📝</span><span>مقاله</span></a>
+  <a href="#contact" class="quick-btn" data-key="qb_contact"><span class="ico">📞</span><span>تماس</span></a>
+  <a href="tel:+989228420736" class="quick-btn"><span class="ico">📲</span><span>تماس مستقیم</span></a>
+  <button class="quick-btn" onclick="openChat()"><span class="ico">💬</span><span>چت</span></button>
+  <button class="quick-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">⬆️</span><span>بالا</span></button>
+</div>
+
 <script>
 /* ================= ترجمه ================= */
 const T = {
-  en:{
-    logo:"Amirreza Gholami",
-    nav_about:"About",nav_skills:"Skills",nav_games:"Games",nav_pages:"Pages",nav_blog:"Blog",nav_article:"Article",nav_contact:"Contact",
-    hero_name:"Amirreza Gholami",hero_btn1:"Explore",hero_btn2:"My Games",
-    stat_games:"Games",stat_pages:"Social Pages",stat_fields:"Fields",stat_passion:"% Passion",
-    dash_visits:"Visits",dash_clicks:"Clicks",dash_time:"Time on site",dash_score:"Game score",
-    about_title:"Biography",
-    about_p1:"Hi! I'm Amirreza Gholami, passionate about technology, art and sports. I develop mobile games and have published several titles such as Galaxy Breaker, Football Garden and Neon Snake.",
-    about_p2:"Besides technology, I'm interested in acting and football. I'm active on social media and share my journey with my audience.",
-    ach1:"6 Games Published",ach2:"Bilingual Site",ach3:"4+ Years Coding",ach4:"Football Player",
-    skills_title:"Skills",sk1:"Game Development",sk2:"Web Programming",sk3:"Artificial Intelligence",sk4:"Football",sk5:"Acting",
-    prog_title:"Programming",prog_c1_t:"Mobile Game Development",prog_c1_p:"Designing and developing Android games with engaging gameplay.",prog_c2_t:"Web Development",prog_c2_p:"Building websites with HTML, CSS and JavaScript.",prog_c3_t:"Personal Projects",prog_c3_p:"Working on innovative tech ideas.",
-    act_title:"Acting & Football",act_c1_t:"Love for Acting",act_c1_p:"Acting is my way to express emotions and tell stories.",act_c2_t:"Artistic Projects",act_c2_p:"Trying to participate in theatrical and visual projects.",
-    foot_title:"Football",foot_p:"Football is an important part of my life; it taught me discipline, teamwork and perseverance.",
-    games_title:"Games",f_all:"All",f_action:"Action",f_puzzle:"Puzzle",f_sport:"Sport",
-    g1_t:"🌌 Galaxy Breaker",g1_p:"Exciting space game with challenging gameplay and neon graphics.",
-    g2_t:"⚽ Football Garden",g2_p:"Football game with unique and exciting atmosphere.",
-    g3_t:"🐍 Neon Snake",g3_p:"Modern neon version of classic snake game.",
-    g4_t:"🐦 Flappy Bird",g4_p:"Skill-based fun game with a playful golden bird.",
-    g5_t:"🧩 Wooden Puzzle",g5_p:"Classic sliding puzzle with wooden design.",
-    g6_t:"🧠 Mind Tester",g6_p:"Mental challenges to boost memory and focus.",
-    dl_myket:"Myket",dl_bazaar:"Cafe Bazaar",
-    mini_title:"Mini Game",mini_desc:"Click the golden dots as fast as you can!",mini_score:"Score:",mini_level:"Level:",
-    mem_title:"Memory Game",mem_desc:"Find all matching pairs!",mem_moves:"Moves:",mem_matches:"Matches:",
-    pages_title:"Social Media",s_insta:"Instagram",s_telegram:"Telegram",s_youtube:"YouTube",s_virasty:"Virasty",s_aparat:"Aparat",s_facebook:"Facebook",s_rubika:"Rubika",
-    blog_title:"Blog",blog1_t:"How I made Galaxy Breaker",blog1_p:"Behind the scenes of my space game development journey.",blog2_t:"Football & Coding",blog2_p:"How football taught me to think like a programmer.",blog3_t:"AI in Mobile Games",blog3_p:"Exploring the future of intelligent game design.",
-    tl_title:"Achievements",tl1_t:"First Game Published",tl1_p:"2023 — Golestan released on Cafe Bazaar",tl2_t:"Galaxy Breaker",tl2_p:"2024 — Released on Myket & Cafe Bazaar",tl3_t:"Mind Tester",tl3_p:"2024 — Published brain training game",tl4_t:"Neon Snake",tl4_p:"2025 — Modern classic remake",tl5_t:"Official Website",tl5_p:"2025 — Launched personal bilingual site",
-    cal_title:"Upcoming Events",cal1_t:"New Game Release",cal1_p:"Flappy Bird 2.0 coming soon",cal2_t:"AI Workshop",cal2_p:"Teaching AI basics to beginners",cal3_t:"Football Match",cal3_p:"Local tournament participation",
-    testi_title:"What People Say",
-    article_title:"Article",
-    art_h3:"Biography of Amirreza Gholami; From Mobile Game Development to Football and Art",
-    art_p1:"Amirreza Gholami (born March 12, 2008 in Mashhad) is an Iranian actor, footballer, programmer and mobile game developer.",
-    art_h4_1:"Biography and Education",art_p2:"Amirreza Gholami, son of Hassan, was born on March 12, 2008 in Mashhad. Alongside university studies, he is interested in programming, AI, football and acting.",
-    art_h4_2:"Game Development Career",art_p3:"With passion for technology and programming, Gholami has applied his knowledge to mobile game development.",
-    art_li1_t:"Golestan (Football):",art_li1_p:"Sports game",art_li2_t:"Galaxy Breaker:",art_li2_p:"Space ball & brick game",art_li3_t:"Mind Tester:",art_li3_p:"Memory challenge",art_li4_t:"Wooden Puzzle:",art_li4_p:"Sliding puzzle",art_li5_t:"Neon Snake:",art_li5_p:"Classic snake reimagined",art_li6_t:"Flappy Bird:",art_li6_p:"Golden playful bird",
-    art_h4_3:"Sports and Art",art_p4:"Football and art are important parts of Amirreza's life.",
-    art_h4_4:"Social Media Presence",art_p5:"Amirreza is active on domestic and international platforms:",
-    art_s_insta:"Instagram (Official)",art_s_telegram:"Telegram",art_s_youtube:"YouTube",art_s_virasty:"Virasty",art_s_aparat:"Aparat",art_s_facebook:"Facebook",art_s_rubika:"Rubika",
-    art_h4_5:"Sources",art_src1:"Date conversion tool.",art_src2:"Official Golestan page on Cafe Bazaar.",art_src3:"Myket and Cafe Bazaar links.",
-    art_note:"✨ This article was written by Amirreza Gholami himself.",
-    share_tw:"Twitter",share_fb:"Facebook",share_tg:"Telegram",share_copy:"Copy Link",share_native:"Share",
-    contact_title:"Contact Me",contact_info:"Get in Touch",ci_email:"Email",ci_tg:"Telegram",ci_insta:"Instagram",ci_copy:"Copy",
-    cf_name:"Name",cf_email:"Email",cf_msg:"Message",cf_send:"Send Message",qr_title:"Scan to Visit",
-    music_track:"Ambient Loop",set_color:"Accent Color",set_theme:"Theme Mode",set_more:"More",
-    f_copy:"© 2025 Amirreza Gholami — All rights reserved."
-  },
   fa:{
     logo:"امیررضا غلامی",
     nav_about:"بیوگرافی",nav_skills:"مهارت‌ها",nav_games:"بازی‌ها",nav_pages:"پیج‌ها",nav_blog:"وبلاگ",nav_article:"مقاله",nav_contact:"تماس",
     hero_name:"امیررضا غلامی",hero_btn1:"کاوش کن",hero_btn2:"بازی‌های من",
     stat_games:"بازی",stat_pages:"شبکه اجتماعی",stat_fields:"حوزه",stat_passion:"٪ عشق",
     dash_visits:"بازدید",dash_clicks:"کلیک",dash_time:"زمان حضور",dash_score:"امتیاز بازی",
+    daily_title:"چالش روزانه 🎯",daily_desc:"چالش امروز رو کامل کن و امتیاز بگیر!",daily_btn:"شروع چالش",
+    goals_title:"اهداف من",goal1:"انتشار ۱۰ بازی",goal2:"رسیدن به ۱۰ هزار فالوور",goal3:"یادگیری هوش مصنوعی پیشرفته",goal4:"فوتبال حرفه‌ای",
     about_title:"بیوگرافی",
     about_p1:"سلام! من امیررضا غلامی هستم؛ علاقه‌مند به فناوری، هنر و ورزش. بازی‌های موبایلی توسعه می‌دم و چندین عنوان مثل کهکشان‌شکن، گلستان فوتبالی و مار نئون رو منتشر کرده‌ام.",
     about_p2:"علاوه بر فناوری، به بازیگری و فوتبال هم علاقه دارم. در شبکه‌های اجتماعی فعالم و مسیرم رو با مخاطبان به اشتراک می‌گذارم.",
@@ -927,6 +1059,7 @@ const T = {
     dl_myket:"مایکت",dl_bazaar:"کافه‌بازار",
     mini_title:"بازی کوچک",mini_desc:"روی نقطه‌های طلایی سریع کلیک کن!",mini_score:"امتیاز:",mini_level:"سطح:",
     mem_title:"بازی حافظه",mem_desc:"همه جفت‌ها رو پیدا کن!",mem_moves:"حرکت:",mem_matches:"جفت:",
+    art_title:"با من نقاشی کن",art_desc:"با موس چیزی بکش!",art_clear:"پاک کردن",art_download:"دانلود",
     pages_title:"شبکه‌های اجتماعی",s_insta:"اینستاگرام",s_telegram:"تلگرام",s_youtube:"یوتیوب",s_virasty:"ویراستی",s_aparat:"آپارات",s_facebook:"فیسبوک",s_rubika:"روبیکا",
     blog_title:"وبلاگ",blog1_t:"چطور کهکشان‌شکن رو ساختم",blog1_p:"پشت صحنه ساخت بازی فضایی من.",blog2_t:"فوتبال و کدنویسی",blog2_p:"فوتبال چطور بهم یاد داد مثل برنامه‌نویس فکر کنم.",blog3_t:"هوش مصنوعی در بازی‌ها",blog3_p:"آینده طراحی بازی‌های هوشمند.",
     tl_title:"دستاوردها",tl1_t:"اولین بازی منتشرشده",tl1_p:"۱۴۰۲ — انتشار گلستان در کافه‌بازار",tl2_t:"کهکشان‌شکن",tl2_p:"۱۴۰۳ — انتشار در مایکت و کافه‌بازار",tl3_t:"ذهن‌آزما",tl3_p:"۱۴۰۳ — انتشار بازی تقویت حافظه",tl4_t:"مار نئون",tl4_p:"۱۴۰۴ — بازآفرینی کلاسیک",tl5_t:"وب‌سایت رسمی",tl5_p:"۱۴۰۴ — راه‌اندازی سایت دوزبانه",
@@ -942,16 +1075,67 @@ const T = {
     art_h4_4:"حضور در شبکه‌های اجتماعی",art_p5:"امیررضا در پلتفرم‌های داخلی و بین‌المللی فعاله:",
     art_s_insta:"اینستاگرام (رسمی)",art_s_telegram:"تلگرام",art_s_youtube:"یوتیوب",art_s_virasty:"ویراستی",art_s_aparat:"آپارات",art_s_facebook:"فیسبوک",art_s_rubika:"روبیکا",
     art_h4_5:"منابع",art_src1:"ابزار تبدیل تاریخ.",art_src2:"صفحه رسمی گلستان در کافه‌بازار.",art_src3:"لینک‌های مایکت و کافه‌بازار.",
-    art_note:"✨ این مقاله توسط خود امیررضا غلامی نوشته شده است.",
+    art_note:"این مقاله توسط  ، خبرنگار کشور جمهوری اسلامی ایران نوشته شده است.",
     share_tw:"توییتر",share_fb:"فیسبوک",share_tg:"تلگرام",share_copy:"کپی لینک",share_native:"اشتراک",
-    contact_title:"تماس با من",contact_info:"راه‌های ارتباطی",ci_email:"ایمیل",ci_tg:"تلگرام",ci_insta:"اینستاگرام",ci_copy:"کپی",
+    contact_title:"تماس با من",contact_info:"راه‌های ارتباطی",ci_phone:"شماره تماس",ci_email:"ایمیل",ci_tg:"تلگرام",ci_insta:"اینستاگرام",ci_copy:"کپی",
     cf_name:"نام",cf_email:"ایمیل",cf_msg:"پیام",cf_send:"ارسال پیام",qr_title:"اسکن کن",
     music_track:"موسیقی ملایم",set_color:"رنگ اصلی",set_theme:"حالت تم",set_more:"بیشتر",
-    f_copy:"© ۲۰۲۵ امیررضا غلامی — تمامی حقوق محفوظ است."
+    f_copy:"© ۲۰۲۵ امیررضا غلامی — تمامی حقوق محفوظ است.",f_iran:"ساخته‌شده در ایران",f_verified:"حساب رسمی تأیید شده",
+    qb_about:"بیوگرافی",qb_games:"بازی‌ها",qb_pages:"پیج‌ها",qb_article:"مقاله",qb_contact:"تماس"
+  },
+  en:{
+    logo:"Amirreza Gholami",
+    nav_about:"About",nav_skills:"Skills",nav_games:"Games",nav_pages:"Pages",nav_blog:"Blog",nav_article:"Article",nav_contact:"Contact",
+    hero_name:"Amirreza Gholami",hero_btn1:"Explore",hero_btn2:"My Games",
+    stat_games:"Games",stat_pages:"Social Pages",stat_fields:"Fields",stat_passion:"% Passion",
+    dash_visits:"Visits",dash_clicks:"Clicks",dash_time:"Time on site",dash_score:"Game score",
+    daily_title:"Daily Challenge 🎯",daily_desc:"Complete today's challenge and earn points!",daily_btn:"Start Challenge",
+    goals_title:"My Goals",goal1:"Publish 10 Games",goal2:"Reach 10K Followers",goal3:"Learn Advanced AI",goal4:"Play Professional Football",
+    about_title:"Biography",
+    about_p1:"Hi! I'm Amirreza Gholami, passionate about technology, art and sports. I develop mobile games and have published several titles such as Galaxy Breaker, Football Garden and Neon Snake.",
+    about_p2:"Besides technology, I'm interested in acting and football. I'm active on social media and share my journey with my audience.",
+    ach1:"6 Games Published",ach2:"Bilingual Site",ach3:"4+ Years Coding",ach4:"Football Player",
+    skills_title:"Skills",sk1:"Game Development",sk2:"Web Programming",sk3:"Artificial Intelligence",sk4:"Football",sk5:"Acting",
+    prog_title:"Programming",prog_c1_t:"Mobile Game Development",prog_c1_p:"Designing and developing Android games with engaging gameplay.",prog_c2_t:"Web Development",prog_c2_p:"Building websites with HTML, CSS and JavaScript.",prog_c3_t:"Personal Projects",prog_c3_p:"Working on innovative tech ideas.",
+    act_title:"Acting & Football",act_c1_t:"Love for Acting",act_c1_p:"Acting is my way to express emotions and tell stories.",act_c2_t:"Artistic Projects",act_c2_p:"Trying to participate in theatrical and visual projects.",
+    foot_title:"Football",foot_p:"Football is an important part of my life; it taught me discipline, teamwork and perseverance.",
+    games_title:"Games",f_all:"All",f_action:"Action",f_puzzle:"Puzzle",f_sport:"Sport",
+    g1_t:"🌌 Galaxy Breaker",g1_p:"Exciting space game with challenging gameplay and neon graphics.",
+    g2_t:"⚽ Football Garden",g2_p:"Football game with unique and exciting atmosphere.",
+    g3_t:"🐍 Neon Snake",g3_p:"Modern neon version of classic snake game.",
+    g4_t:"🐦 Flappy Bird",g4_p:"Skill-based fun game with a playful golden bird.",
+    g5_t:"🧩 Wooden Puzzle",g5_p:"Classic sliding puzzle with wooden design.",
+    g6_t:"🧠 Mind Tester",g6_p:"Mental challenges to boost memory and focus.",
+    dl_myket:"Myket",dl_bazaar:"Cafe Bazaar",
+    mini_title:"Mini Game",mini_desc:"Click the golden dots as fast as you can!",mini_score:"Score:",mini_level:"Level:",
+    mem_title:"Memory Game",mem_desc:"Find all matching pairs!",mem_moves:"Moves:",mem_matches:"Matches:",
+    art_title:"Draw with Me",art_desc:"Draw something with your mouse!",art_clear:"Clear",art_download:"Download",
+    pages_title:"Social Media",s_insta:"Instagram",s_telegram:"Telegram",s_youtube:"YouTube",s_virasty:"Virasty",s_aparat:"Aparat",s_facebook:"Facebook",s_rubika:"Rubika",
+    blog_title:"Blog",blog1_t:"How I made Galaxy Breaker",blog1_p:"Behind the scenes of my space game development journey.",blog2_t:"Football & Coding",blog2_p:"How football taught me to think like a programmer.",blog3_t:"AI in Mobile Games",blog3_p:"Exploring the future of intelligent game design.",
+    tl_title:"Achievements",tl1_t:"First Game Published",tl1_p:"2023 — Golestan released on Cafe Bazaar",tl2_t:"Galaxy Breaker",tl2_p:"2024 — Released on Myket & Cafe Bazaar",tl3_t:"Mind Tester",tl3_p:"2024 — Published brain training game",tl4_t:"Neon Snake",tl4_p:"2025 — Modern classic remake",tl5_t:"Official Website",tl5_p:"2025 — Launched personal bilingual site",
+    cal_title:"Upcoming Events",cal1_t:"New Game Release",cal1_p:"Flappy Bird 2.0 coming soon",cal2_t:"AI Workshop",cal2_p:"Teaching AI basics to beginners",cal3_t:"Football Match",cal3_p:"Local tournament participation",
+    testi_title:"What People Say",
+    article_title:"Article",
+    art_h3:"Biography of Amirreza Gholami; From Mobile Game Development to Football and Art",
+    art_p1:"Amirreza Gholami (born March 12, 2008 in Mashhad) is an Iranian actor, footballer, programmer and mobile game developer.",
+    art_h4_1:"Biography and Education",art_p2:"Amirreza Gholami, son of Hassan, was born on March 12, 2008 in Mashhad. Alongside university studies, he is interested in programming, AI, football and acting.",
+    art_h4_2:"Game Development Career",art_p3:"With passion for technology and programming, Gholami has applied his knowledge to mobile game development.",
+    art_li1_t:"Golestan (Football):",art_li1_p:"Sports game",art_li2_t:"Galaxy Breaker:",art_li2_p:"Space ball & brick game",art_li3_t:"Mind Tester:",art_li3_p:"Memory challenge",art_li4_t:"Wooden Puzzle:",art_li4_p:"Sliding puzzle",art_li5_t:"Neon Snake:",art_li5_p:"Classic snake reimagined",art_li6_t:"Flappy Bird:",art_li6_p:"Golden playful bird",
+    art_h4_3:"Sports and Art",art_p4:"Football and art are important parts of Amirreza's life.",
+    art_h4_4:"Social Media Presence",art_p5:"Amirreza is active on domestic and international platforms:",
+    art_s_insta:"Instagram (Official)",art_s_telegram:"Telegram",art_s_youtube:"YouTube",art_s_virasty:"Virasty",art_s_aparat:"Aparat",art_s_facebook:"Facebook",art_s_rubika:"Rubika",
+    art_h4_5:"Sources",art_src1:"Date conversion tool.",art_src2:"Official Golestan page on Cafe Bazaar.",art_src3:"Myket and Cafe Bazaar links.",
+    art_note:"This article was written by , journalist of the Islamic Republic of Iran.",
+    share_tw:"Twitter",share_fb:"Facebook",share_tg:"Telegram",share_copy:"Copy Link",share_native:"Share",
+    contact_title:"Contact Me",contact_info:"Get in Touch",ci_phone:"Phone",ci_email:"Email",ci_tg:"Telegram",ci_insta:"Instagram",ci_copy:"Copy",
+    cf_name:"Name",cf_email:"Email",cf_msg:"Message",cf_send:"Send Message",qr_title:"Scan to Visit",
+    music_track:"Soft Music",set_color:"Accent Color",set_theme:"Theme Mode",set_more:"More",
+    f_copy:"© 2025 Amirreza Gholami — All rights reserved.",f_iran:"Made in Iran",f_verified:"Official Verified Account",
+    qb_about:"About",qb_games:"Games",qb_pages:"Pages",qb_article:"Article",qb_contact:"Contact"
   }
 };
 
-let currentLang = "en", currentTheme = "dark", currentColor = "gold";
+let currentLang = "fa", currentTheme = "dark", currentColor = "gold";
 let soundEnabled = true, visits = 0, clicks = 0, timeOnSite = 0, gameScore = 0;
 
 /* ============ زبان ============ */
@@ -966,9 +1150,10 @@ function applyLang(lang){
   document.getElementById("langBtn").textContent = lang === "fa" ? "EN" : "فا";
   currentLang = lang;
   startTypewriter();
+  updateTrackInfo();
   try{ localStorage.setItem("lang", lang); }catch(e){}
 }
-function toggleLang(){ applyLang(currentLang === "en" ? "fa" : "en"); }
+function toggleLang(){ applyLang(currentLang === "fa" ? "en" : "fa"); }
 
 /* ============ تم ============ */
 function applyTheme(theme){
@@ -994,15 +1179,47 @@ function setColor(color, el){
   el.classList.add("active");
   currentColor = color;
   try{ localStorage.setItem("color", color); }catch(e){}
-  showToast("Color changed!");
+  showToast("رنگ تغییر کرد!");
   playSound("click");
 }
 function resetSettings(){
   try{ localStorage.clear(); }catch(e){}
   applyTheme("dark");
-  applyLang("en");
+  applyLang("fa");
   document.documentElement.setAttribute("data-color", "gold");
-  showToast("Settings reset!");
+  showToast("تنظیمات بازنشانی شد!");
+}
+
+/* ============ Export/Import ============ */
+function exportSettings(){
+  const data = { theme: currentTheme, color: currentColor, lang: currentLang };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "amirreza-settings.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("📤 تنظیمات خروجی شد!");
+}
+function importSettings(){
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json";
+  input.onchange = e=>{
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      try{
+        const data = JSON.parse(ev.target.result);
+        if(data.theme) applyTheme(data.theme);
+        if(data.color) document.documentElement.setAttribute("data-color", data.color);
+        if(data.lang) applyLang(data.lang);
+        showToast("📥 تنظیمات وارد شد!");
+      }catch(err){ showToast("❌ فایل نامعتبر"); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
 }
 
 /* ============ پنل تنظیمات ============ */
@@ -1010,7 +1227,7 @@ function toggleSettings(){
   document.getElementById("settingsPanel").classList.toggle("show");
 }
 
-/* ============ صدای کلیک ============ */
+/* ============ صدا ============ */
 let audioCtx = null;
 function playSound(type){
   if(!soundEnabled) return;
@@ -1027,12 +1244,149 @@ function playSound(type){
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
       osc.start();
       osc.stop(audioCtx.currentTime + 0.1);
+    } else if(type === "success"){
+      osc.frequency.setValueAtTime(523, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659, audioCtx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(784, audioCtx.currentTime + 0.2);
+      osc.type = "sine";
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
     }
   }catch(e){}
 }
 function toggleSound(){
   soundEnabled = !soundEnabled;
-  showToast(soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF");
+  showToast(soundEnabled ? "🔊 صدا روشن" : "🔇 صدا خاموش");
+}
+
+/* ============ ساعت و تقویم ایران (شمسی + میلادی) ============ */
+function updateIranTime(){
+  try{
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString("en-GB", {
+      timeZone: "Asia/Tehran",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    });
+    const dateShamsi = now.toLocaleDateString("fa-IR", {
+      timeZone: "Asia/Tehran",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long"
+    });
+    const dateMiladi = now.toLocaleDateString("en-GB", {
+      timeZone: "Asia/Tehran",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+    document.getElementById("iranTime").textContent = timeStr;
+    document.getElementById("iranDateShamsi").textContent = "شمسی: " + dateShamsi;
+    document.getElementById("iranDateMiladi").textContent = "میلادی: " + dateMiladi;
+  }catch(e){
+    const now = new Date();
+    document.getElementById("iranTime").textContent = now.toLocaleTimeString("en-GB");
+    document.getElementById("iranDateShamsi").textContent = now.toLocaleDateString("fa-IR");
+    document.getElementById("iranDateMiladi").textContent = now.toLocaleDateString("en-GB");
+  }
+}
+setInterval(updateIranTime, 1000);
+updateIranTime();
+
+/* ============ موسیقی ملایم (Web Audio API) ============ */
+const musicTracks = [
+  { name: { fa: "آرامش شب", en: "Night Calm" }, notes: [261.63, 293.66, 329.63, 392.00, 349.23, 329.63, 293.66, 261.63], tempo: 500, wave: "sine" },
+  { name: { fa: "نسیم صبح", en: "Morning Breeze" }, notes: [392.00, 440.00, 493.88, 523.25, 493.88, 440.00, 392.00, 349.23], tempo: 450, wave: "triangle" },
+  { name: { fa: "رویای طلایی", en: "Golden Dream" }, notes: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00], tempo: 400, wave: "sine" },
+  { name: { fa: "باران ملایم", en: "Soft Rain" }, notes: [329.63, 349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66], tempo: 550, wave: "sine" }
+];
+let musicPlaying = false, currentTrack = 0, musicTimer = null, musicGain = null, musicOscs = [];
+
+function updateTrackInfo(){
+  const t = musicTracks[currentTrack];
+  if(!t) return;
+  const info = document.getElementById("trackInfo");
+  if(info) info.textContent = currentLang === "fa" ? t.name.fa : t.name.en;
+}
+
+function playTrack(){
+  stopTrack();
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = 0.06; // صدای ملایم
+    musicGain.connect(audioCtx.destination);
+
+    const track = musicTracks[currentTrack];
+    let noteIdx = 0;
+
+    const playNote = ()=>{
+      if(!musicPlaying) return;
+      const freq = track.notes[noteIdx % track.notes.length];
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = track.wave;
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + track.tempo / 1000 - 0.05);
+      osc.connect(g);
+      g.connect(musicGain);
+      osc.start();
+      osc.stop(audioCtx.currentTime + track.tempo / 1000);
+      musicOscs.push(osc);
+      if(musicOscs.length > 5) musicOscs.shift();
+      noteIdx++;
+      musicTimer = setTimeout(playNote, track.tempo);
+    };
+    playNote();
+  }catch(e){
+    console.warn("Music error:", e);
+    showToast("❌ موسیقی پخش نشد");
+    musicPlaying = false;
+  }
+}
+
+function stopTrack(){
+  musicPlaying = false;
+  if(musicTimer) clearTimeout(musicTimer);
+  musicOscs.forEach(o=>{ try{ o.stop(); }catch(e){} });
+  musicOscs = [];
+}
+
+function toggleMusic(){
+  const btn = document.getElementById("musicBtn");
+  const player = document.getElementById("musicPlayer");
+  if(!musicPlaying){
+    musicPlaying = true;
+    btn.textContent = "❚❚";
+    player.classList.add("playing");
+    playTrack();
+    showToast("🎵 " + (currentLang === "fa" ? "پخش موسیقی ملایم" : "Playing soft music"));
+  } else {
+    stopTrack();
+    btn.textContent = "▶";
+    player.classList.remove("playing");
+    showToast("⏸ موسیقی متوقف شد");
+  }
+}
+
+function nextTrack(){
+  currentTrack = (currentTrack + 1) % musicTracks.length;
+  updateTrackInfo();
+  if(musicPlaying){
+    stopTrack();
+    musicPlaying = true;
+    playTrack();
+  }
+  showToast("⏭ " + (currentLang === "fa" ? musicTracks[currentTrack].name.fa : musicTracks[currentTrack].name.en));
 }
 
 /* ============ Typewriter ============ */
@@ -1074,14 +1428,13 @@ window.addEventListener("scroll", ()=>{
   toTop.classList.toggle("show", y > 500);
   updateActiveNav();
   updateBreadcrumb();
+  updateQuickBar();
 });
 function updateActiveNav(){
   const sections = document.querySelectorAll("section[id]");
   const scrollPos = window.scrollY + 150;
   let current = "";
-  sections.forEach(s=>{
-    if(s.offsetTop <= scrollPos) current = s.id;
-  });
+  sections.forEach(s=>{ if(s.offsetTop <= scrollPos) current = s.id; });
   document.querySelectorAll(".nav-links a").forEach(a=>{
     a.classList.toggle("active", a.getAttribute("href") === "#" + current);
   });
@@ -1089,7 +1442,7 @@ function updateActiveNav(){
 function updateBreadcrumb(){
   const sections = document.querySelectorAll("section[id]");
   const scrollPos = window.scrollY + 150;
-  let current = "Home";
+  let current = "خانه";
   sections.forEach(s=>{
     if(s.offsetTop <= scrollPos){
       const h2 = s.querySelector("h2");
@@ -1098,6 +1451,18 @@ function updateBreadcrumb(){
   });
   document.getElementById("bcCurrent").textContent = current;
   breadcrumb.classList.toggle("show", window.scrollY > 300);
+}
+function updateQuickBar(){
+  const sections = document.querySelectorAll("section[id]");
+  const scrollPos = window.scrollY + 200;
+  let current = "";
+  sections.forEach(s=>{ if(s.offsetTop <= scrollPos) current = s.id; });
+  document.querySelectorAll(".quick-btn").forEach(btn=>{
+    const href = btn.getAttribute("href");
+    if(href && href.startsWith("#")){
+      btn.classList.toggle("active", href === "#" + current);
+    }
+  });
 }
 
 /* ============ Reveal ============ */
@@ -1125,33 +1490,82 @@ const countIO = new IntersectionObserver(entries=>{
 },{threshold:0.5});
 document.querySelectorAll("[data-count]").forEach(c=> countIO.observe(c));
 
-/* ============ نوار مهارت + نمودار میله‌ای ============ */
+/* ============ نوار مهارت + اهداف + نمودار راداری ============ */
 const skillIO = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
-      e.target.querySelectorAll(".skill-fill").forEach(f=>{
+      e.target.querySelectorAll(".skill-fill, .goal-fill").forEach(f=>{
         setTimeout(()=> f.style.width = f.dataset.w + "%", 200);
       });
-      e.target.querySelectorAll(".bar").forEach(b=>{
-        setTimeout(()=> b.style.height = b.dataset.h + "%", 300);
-      });
+      if(e.target.querySelector("#radarSvg")) drawRadar();
       skillIO.unobserve(e.target);
     }
   });
 },{threshold:0.3});
-document.querySelectorAll(".skills").forEach(s=> skillIO.observe(s));
+document.querySelectorAll(".skills, .goals, .radar-chart").forEach(s=> skillIO.observe(s));
 
-const barIO = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll(".bar").forEach(b=>{
-        setTimeout(()=> b.style.height = b.dataset.h + "%", 300);
-      });
-      barIO.unobserve(e.target);
-    }
-  });
-},{threshold:0.3});
-document.querySelectorAll(".bar-chart").forEach(b=> barIO.observe(b));
+/* ============ نمودار راداری ============ */
+function drawRadar(){
+  const grid = document.getElementById("radarGrid");
+  const labels = document.getElementById("radarLabels");
+  const area = document.getElementById("radarArea");
+  const cx = 150, cy = 150, maxR = 100;
+  const values = [90, 85, 75, 92, 80];
+  const names = currentLang === "fa"
+    ? ["بازی‌سازی", "وب", "هوش مصنوعی", "فوتبال", "بازیگری"]
+    : ["Game", "Web", "AI", "Football", "Acting"];
+  const n = values.length;
+  const angleStep = (Math.PI * 2) / n;
+
+  grid.innerHTML = "";
+  labels.innerHTML = "";
+
+  for(let r = 20; r <= maxR; r += 20){
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", cx);
+    circle.setAttribute("cy", cy);
+    circle.setAttribute("r", r);
+    circle.setAttribute("class", "radar-grid");
+    grid.appendChild(circle);
+  }
+
+  for(let i = 0; i < n; i++){
+    const angle = -Math.PI / 2 + i * angleStep;
+    const x = cx + Math.cos(angle) * maxR;
+    const y = cy + Math.sin(angle) * maxR;
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", cx);
+    line.setAttribute("y1", cy);
+    line.setAttribute("x2", x);
+    line.setAttribute("y2", y);
+    line.setAttribute("class", "radar-axis");
+    grid.appendChild(line);
+  }
+
+  const points = [];
+  for(let i = 0; i < n; i++){
+    const angle = -Math.PI / 2 + i * angleStep;
+    const r = (values[i] / 100) * maxR;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    points.push(`${x},${y}`);
+  }
+  area.setAttribute("points", points.join(" "));
+
+  for(let i = 0; i < n; i++){
+    const angle = -Math.PI / 2 + i * angleStep;
+    const x = cx + Math.cos(angle) * (maxR + 20);
+    const y = cy + Math.sin(angle) * (maxR + 20);
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("x", x);
+    text.setAttribute("y", y);
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("dominant-baseline", "middle");
+    text.setAttribute("class", "radar-label");
+    text.textContent = names[i];
+    labels.appendChild(text);
+  }
+}
 
 /* ============ منوی موبایل ============ */
 function openMenu(){ document.getElementById("mobileMenu").classList.add("open"); playSound("click"); }
@@ -1202,11 +1616,9 @@ for(let i=0; i<90; i++){
     x: Math.random()*W, y: Math.random()*H,
     r: Math.random()*1.8 + 0.5,
     vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4,
-    a: Math.random()*0.6 + 0.2,
-    baseX: 0, baseY: 0
+    a: Math.random()*0.6 + 0.2
   });
 }
-particles.forEach(p=>{ p.baseX = p.x; p.baseY = p.y; });
 
 window.addEventListener("mousemove", e=>{
   mouseX = e.clientX; mouseY = e.clientY;
@@ -1221,7 +1633,6 @@ function drawParticles(){
   const style = getComputedStyle(document.documentElement);
   const accent = style.getPropertyValue("--accent").trim();
   particles.forEach(p=>{
-    // واکنش به موس
     const dx = mouseX - p.x, dy = mouseY - p.y;
     const dist = Math.hypot(dx, dy);
     if(dist < 120){
@@ -1242,6 +1653,17 @@ function drawParticles(){
   requestAnimationFrame(drawParticles);
 }
 drawParticles();
+
+/* ============ ستاره‌ها ============ */
+const starsContainer = document.getElementById("stars");
+for(let i=0; i<50; i++){
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  starsContainer.appendChild(star);
+}
 
 /* ============ پارالاکس Hero ============ */
 const heroImg = document.querySelector(".hero-img-wrap");
@@ -1287,7 +1709,7 @@ setInterval(()=> goTesti((testiIdx + 1) % testiCount), 5000);
 /* ============ اشتراک‌گذاری ============ */
 function sharePage(platform){
   const url = window.location.href;
-  const text = "Amirreza Gholami — Programmer, Actor, Footballer, Game Developer";
+  const text = "امیررضا غلامی — برنامه‌نویس، بازیگر، فوتبالیست، سازنده بازی";
   let shareUrl = "";
   if(platform === "twitter") shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
   else if(platform === "facebook") shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
@@ -1295,13 +1717,13 @@ function sharePage(platform){
   window.open(shareUrl, "_blank");
 }
 function copyLink(){
-  navigator.clipboard.writeText(window.location.href).then(()=> showToast("Link copied!"));
+  navigator.clipboard.writeText(window.location.href).then(()=> showToast("لینک کپی شد!"));
 }
 function nativeShare(){
   if(navigator.share){
     navigator.share({
-      title: "Amirreza Gholami",
-      text: "Programmer | Actor | Footballer | Game Developer",
+      title: "امیررضا غلامی",
+      text: "برنامه‌نویس | بازیگر | فوتبالیست | سازنده بازی",
       url: window.location.href
     }).catch(()=>{});
   } else {
@@ -1309,10 +1731,16 @@ function nativeShare(){
   }
 }
 
-/* ============ کپی ایمیل ============ */
+/* ============ کپی شماره و ایمیل ============ */
+function copyPhone(){
+  navigator.clipboard.writeText("+989228420736").then(()=>{
+    showToast("📞 شماره کپی شد!");
+  });
+  clicks++; updateDashboard();
+}
 function copyEmail(){
   navigator.clipboard.writeText("amirrezaamirreza275@gmail.com").then(()=>{
-    showToast("📧 Email copied!");
+    showToast("📧 ایمیل کپی شد!");
   });
   clicks++; updateDashboard();
 }
@@ -1324,27 +1752,8 @@ function submitForm(e){
   msg.textContent = currentLang === "fa" ? "✅ پیام شما آماده ارسال است!" : "✅ Your message is ready to send!";
   msg.className = "form-msg success";
   e.target.reset();
-  showToast("Message sent!");
+  showToast("پیام ارسال شد!");
   setTimeout(()=> msg.className = "form-msg", 5000);
-}
-
-/* ============ موسیقی ============ */
-let musicPlaying = false;
-function toggleMusic(){
-  const audio = document.getElementById("bgMusic");
-  const btn = document.getElementById("musicBtn");
-  const player = document.getElementById("musicPlayer");
-  if(!musicPlaying){
-    musicPlaying = true;
-    btn.textContent = "❚❚";
-    player.classList.add("playing");
-    showToast("🎵 Playing (add music.mp3)");
-  } else {
-    audio.pause();
-    musicPlaying = false;
-    btn.textContent = "▶";
-    player.classList.remove("playing");
-  }
 }
 
 /* ============ مینی‌گیم ۱ ============ */
@@ -1390,7 +1799,8 @@ gCanvas.addEventListener("click", e=>{
       level++;
       document.getElementById("level").textContent = level;
       dotSpeed = 1 + level * 0.2;
-      showToast("🎉 Level " + level + "!");
+      showToast("🎉 سطح " + level + "!");
+      playSound("success");
     }
     dot.x = Math.random() * (gCanvas.width - 60) + 30;
     dot.y = Math.random() * (gCanvas.height - 60) + 30;
@@ -1442,7 +1852,8 @@ function flipCard(card){
         document.getElementById("memMatches").textContent = memMatched;
         memFlipped = [];
         if(memMatched === 8){
-          showToast("🎉 You won in " + memMoves + " moves!");
+          showToast("🎉 در " + memMoves + " حرکت بردی!");
+          playSound("success");
           setTimeout(initMemory, 2000);
         }
       }, 400);
@@ -1463,6 +1874,89 @@ function flipCard(card){
 }
 initMemory();
 
+/* ============ Canvas آرت ============ */
+const artCanvas = document.getElementById("artCanvas");
+const artCtx = artCanvas.getContext("2d");
+let drawing = false, artColor = "#f5b301";
+
+artCtx.fillStyle = "#08080f";
+artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
+
+function setArtColor(color, el){
+  artColor = color;
+  document.querySelectorAll(".art-color-btn").forEach(b=> b.classList.remove("active"));
+  el.classList.add("active");
+  playSound("click");
+}
+
+artCanvas.addEventListener("mousedown", e=>{
+  drawing = true;
+  artCtx.beginPath();
+  const r = artCanvas.getBoundingClientRect();
+  artCtx.moveTo((e.clientX - r.left) * artCanvas.width / r.width, (e.clientY - r.top) * artCanvas.height / r.height);
+});
+artCanvas.addEventListener("mousemove", e=>{
+  if(!drawing) return;
+  const r = artCanvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * artCanvas.width / r.width;
+  const y = (e.clientY - r.top) * artCanvas.height / r.height;
+  artCtx.lineTo(x, y);
+  artCtx.strokeStyle = artColor;
+  artCtx.lineWidth = 3;
+  artCtx.lineCap = "round";
+  artCtx.stroke();
+});
+artCanvas.addEventListener("mouseup", ()=> drawing = false);
+artCanvas.addEventListener("mouseleave", ()=> drawing = false);
+
+artCanvas.addEventListener("touchstart", e=>{
+  e.preventDefault();
+  drawing = true;
+  const r = artCanvas.getBoundingClientRect();
+  const t = e.touches[0];
+  artCtx.beginPath();
+  artCtx.moveTo((t.clientX - r.left) * artCanvas.width / r.width, (t.clientY - r.top) * artCanvas.height / r.height);
+});
+artCanvas.addEventListener("touchmove", e=>{
+  e.preventDefault();
+  if(!drawing) return;
+  const r = artCanvas.getBoundingClientRect();
+  const t = e.touches[0];
+  artCtx.lineTo((t.clientX - r.left) * artCanvas.width / r.width, (t.clientY - r.top) * artCanvas.height / r.height);
+  artCtx.strokeStyle = artColor;
+  artCtx.lineWidth = 3;
+  artCtx.lineCap = "round";
+  artCtx.stroke();
+});
+artCanvas.addEventListener("touchend", ()=> drawing = false);
+
+function clearArt(){
+  artCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg2").trim();
+  artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
+  showToast("بوم پاک شد");
+}
+function downloadArt(){
+  const link = document.createElement("a");
+  link.download = "amirreza-art.png";
+  link.href = artCanvas.toDataURL();
+  link.click();
+  showToast("📥 دانلود شد!");
+}
+
+/* ============ چالش روزانه ============ */
+function startDailyChallenge(){
+  const challenges = [
+    { task: "سطح ۳ بازی کوچک رو ببر", reward: 50 },
+    { task: "بازی حافظه رو زیر ۲۰ حرکت حل کن", reward: 100 },
+    { task: "یه نقاشی قشنگ بکش", reward: 30 },
+    { task: "موسیقی رو پخش کن", reward: 20 }
+  ];
+  const today = new Date().getDate();
+  const challenge = challenges[today % challenges.length];
+  showToast("🎯 " + challenge.task + " (+" + challenge.reward + " امتیاز)");
+  playSound("success");
+}
+
 /* ============ جستجو ============ */
 function openSearch(){
   document.getElementById("searchBox").classList.add("show");
@@ -1478,26 +1972,32 @@ function performSearch(q){
   results.innerHTML = "";
   if(!q || q.length < 2) return;
   const terms = {
-    "game": "Games", "بازی": "بازی‌ها",
-    "about": "About", "بیوگرافی": "بیوگرافی",
-    "skill": "Skills", "مهارت": "مهارت‌ها",
-    "contact": "Contact", "تماس": "تماس",
-    "article": "Article", "مقاله": "مقاله",
-    "blog": "Blog", "وبلاگ": "وبلاگ",
-    "memory": "Memory Game", "حافظه": "بازی حافظه"
+    "بازی": "بازی‌ها", "game": "بازی‌ها",
+    "بیوگرافی": "بیوگرافی", "about": "بیوگرافی",
+    "مهارت": "مهارت‌ها", "skill": "مهارت‌ها",
+    "تماس": "تماس", "contact": "تماس",
+    "مقاله": "مقاله", "article": "مقاله",
+    "وبلاگ": "وبلاگ", "blog": "وبلاگ",
+    "حافظه": "بازی حافظه", "memory": "بازی حافظه",
+    "نقاشی": "نقاشی", "art": "نقاشی",
+    "هدف": "اهداف", "goal": "اهداف",
+    "چالش": "چالش روزانه", "daily": "چالش روزانه"
   };
   Object.keys(terms).forEach(k=>{
     if(k.toLowerCase().includes(q.toLowerCase()) || terms[k].toLowerCase().includes(q.toLowerCase())){
       const div = document.createElement("div");
       div.className = "search-result";
-      div.innerHTML = `<h4>${terms[k]}</h4><p>Click to go</p>`;
+      div.innerHTML = `<h4>${terms[k]}</h4><p>کلیک کن</p>`;
       div.onclick = ()=>{
         const sec = k.includes("بازی") || k.includes("game") ? "games" :
                     k.includes("مهارت") || k.includes("skill") ? "skills" :
                     k.includes("تماس") || k.includes("contact") ? "contact" :
                     k.includes("مقاله") || k.includes("article") ? "article" :
                     k.includes("وبلاگ") || k.includes("blog") ? "blog" :
-                    k.includes("حافظه") || k.includes("memory") ? "memorygame" : "about";
+                    k.includes("حافظه") || k.includes("memory") ? "memorygame" :
+                    k.includes("نقاشی") || k.includes("art") ? "art" :
+                    k.includes("هدف") || k.includes("goal") ? "goals" :
+                    k.includes("چالش") || k.includes("daily") ? "daily" : "about";
         document.getElementById(sec).scrollIntoView({behavior:"smooth"});
         closeSearch();
       };
@@ -1534,14 +2034,14 @@ function enableNotifications(){
   if("Notification" in window){
     Notification.requestPermission().then(perm=>{
       if(perm === "granted"){
-        showToast("🔔 Notifications enabled!");
-        new Notification("Amirreza Gholami", { body: "Thanks for subscribing!" });
+        showToast("🔔 اعلان‌ها فعال شدن!");
+        new Notification("امیررضا غلامی", { body: "ممنون که عضو شدی!" });
       } else {
-        showToast("❌ Notifications denied");
+        showToast("❌ اعلان‌ها رد شدن");
       }
     });
   } else {
-    showToast("❌ Not supported");
+    showToast("❌ پشتیبانی نمی‌شه");
   }
 }
 
@@ -1555,11 +2055,11 @@ function installPWA(){
   if(deferredPrompt){
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(choice=>{
-      if(choice.outcome === "accepted") showToast("📲 App installed!");
+      if(choice.outcome === "accepted") showToast("📲 اپ نصب شد!");
       deferredPrompt = null;
     });
   } else {
-    showToast("📲 Use browser menu to install");
+    showToast("📲 از منوی مرورگر نصب کن");
   }
 }
 
@@ -1588,15 +2088,21 @@ function sendChat(){
     botDiv.className = "chat-msg bot";
     const lower = msg.toLowerCase();
     if(lower.includes("سلام") || lower.includes("hello") || lower.includes("hi")){
-      botDiv.textContent = currentLang === "fa" ? "سلام! چطور می‌تونم کمکت کنم؟" : "Hello! How can I help?";
+      botDiv.textContent = "سلام! چطور می‌تونم کمکت کنم؟";
     } else if(lower.includes("بازی") || lower.includes("game")){
-      botDiv.textContent = currentLang === "fa" ? "بازی‌های من: کهکشان‌شکن، گلستان، مار نئون و..." : "My games: Galaxy Breaker, Golestan, Neon Snake and more";
+      botDiv.textContent = "بازی‌های من: کهکشان‌شکن، گلستان، مار نئون و...";
     } else if(lower.includes("ایمیل") || lower.includes("email")){
       botDiv.textContent = "📧 amirrezaamirreza275@gmail.com";
-    } else if(lower.includes("تماس") || lower.includes("contact")){
-      botDiv.textContent = currentLang === "fa" ? "از بخش تماس با من ارتباط بگیر!" : "Use the Contact section to reach me!";
+    } else if(lower.includes("شماره") || lower.includes("phone") || lower.includes("تماس")){
+      botDiv.textContent = "📞 +98 922 842 0736";
+    } else if(lower.includes("موسیقی") || lower.includes("music")){
+      botDiv.textContent = "🎵 روی دکمه پخش پایین سمت چپ بزن!";
+    } else if(lower.includes("نقاشی") || lower.includes("draw")){
+      botDiv.textContent = "برو به بخش «با من نقاشی کن» و نقاشی بکش!";
+    } else if(lower.includes("چالش") || lower.includes("challenge")){
+      botDiv.textContent = "چالش روزانه رو از بخش بالای صفحه شروع کن!";
     } else {
-      botDiv.textContent = currentLang === "fa" ? "متوجه نشدم! می‌تونی درباره بازی‌ها، تماس یا سلام بپرسی." : "I didn't understand! Try asking about games, contact, or say hi.";
+      botDiv.textContent = "متوجه نشدم! می‌تونی درباره بازی‌ها، تماس، موسیقی یا نقاشی بپرسی.";
     }
     body.appendChild(botDiv);
     body.scrollTop = body.scrollHeight;
@@ -1615,6 +2121,7 @@ function updateDashboard(){
 document.addEventListener("keydown", e=>{
   if(e.key === "t" || e.key === "T") toggleTheme();
   if(e.key === "l" || e.key === "L") toggleLang();
+  if(e.key === "m" || e.key === "M") toggleMusic();
   if(e.key === "/"){ e.preventDefault(); openSearch(); }
   if(e.key === "Escape"){
     closeMenu();
@@ -1632,11 +2139,11 @@ setInterval(()=>{ timeOnSite++; updateDashboard(); }, 1000);
 
 /* ============ اجرای اولیه ============ */
 (function init(){
-  let savedTheme = "dark", savedColor = "gold", savedLang = "en";
+  let savedTheme = "dark", savedColor = "gold", savedLang = "fa";
   try{
     savedTheme = localStorage.getItem("theme") || "dark";
     savedColor = localStorage.getItem("color") || "gold";
-    savedLang = localStorage.getItem("lang") || "en";
+    savedLang = localStorage.getItem("lang") || "fa";
   }catch(e){}
   applyTheme(savedTheme);
   applyLang(savedLang);
@@ -1644,7 +2151,8 @@ setInterval(()=>{ timeOnSite++; updateDashboard(); }, 1000);
   generateQR();
   visits = Math.floor(Math.random() * 100) + 1;
   updateDashboard();
+  updateTrackInfo();
 })();
 </script>
 </body>
-      </html>
+  </html>
